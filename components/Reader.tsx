@@ -5,13 +5,14 @@ import ScrollText from './ScrollText';
 import { 
   Play, Pause, RotateCcw, SkipBack, SkipForward, 
   Settings2, ChevronLeft, BrainCircuit, MessageSquareText,
-  Type, FastForward, X, Maximize, Minimize, Zap, AlignJustify, Minus, Plus
+  Type, FastForward, X, Maximize, Minimize, Zap, AlignJustify, Minus, Plus, Headphones
 } from 'lucide-react';
 import { KeepAwake } from '@capacitor-community/keep-awake';
 import { summarizePassage, explainWord, aiAvailable } from '../services/geminiService';
 import { useBackHandler } from '../services/backButton';
 import { isNative } from '../services/platform';
 import { tokenize } from '../services/tokenize';
+import { speak, stopSpeaking, speechAvailable, chunkEnd, chunkText } from '../services/speech';
 
 interface ReaderProps {
   book: Book;
@@ -37,8 +38,12 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
   // Keeps the pause layer up until the tap that paused finishes, so it can't fall through to a button.
   const [pauseGuard, setPauseGuard] = useState(false);
   const mode: ReadingMode = settings.readingMode ?? 'rsvp';
+  const readAloud = speechAvailable && (settings.readAloud ?? false);
+  const speechRate = settings.speechRate ?? 1;
+  // When reading aloud, the voice sets the pace instead of the WPM timer.
+  const listening = isPlaying && readAloud;
   // While flashing, words are painted straight into these spans on screen refreshes (not via React).
-  const flashing = isPlaying && mode === 'rsvp';
+  const flashing = isPlaying && mode === 'rsvp' && !readAloud;
   const prefixRef = useRef<HTMLSpanElement>(null);
   const orpRef = useRef<HTMLSpanElement>(null);
   const suffixRef = useRef<HTMLSpanElement>(null);
@@ -92,9 +97,13 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
     setIndex(next);
   };
 
-  // Scroll mode speed steps; these buttons stay live while playing (they sit above the pause layer).
-  const changeSpeed = (delta: number) =>
-    onUpdateSettings({ wpm: Math.max(100, Math.min(1500, settings.wpm + delta)) });
+  // Speed steps; these buttons stay live while playing (they sit above the pause layer).
+  // In read-aloud mode they change the voice speed instead of the WPM.
+  const changeSpeed = (direction: 1 | -1) => {
+    if (readAloud) onUpdateSettings({ speechRate: Math.round(Math.max(0.5, Math.min(2.5, speechRate + direction * 0.1)) * 10) / 10 });
+    else onUpdateSettings({ wpm: Math.max(100, Math.min(1500, settings.wpm + direction * 25)) });
+  };
+  const showSpeedButtons = mode === 'scroll' || readAloud;
 
   const handleReset = () => {
     setIndex(0);
@@ -206,6 +215,47 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
     };
   }, [flashing, settings.wpm, settings.wordGap]);
 
+  // Read aloud: speak a sentence at a time from the current word. The voice engine reports each
+  // word as it starts it, which moves the on-screen word / scroll position along with the voice.
+  useEffect(() => {
+    if (!listening) return;
+    let cancelled = false;
+    let estimator = 0;
+    const toks = words.current;
+    (async () => {
+      let start = indexRef.current;
+      while (!cancelled && start < toks.length) {
+        const end = chunkEnd(toks, start);
+        const { text, offsets } = chunkText(toks, start, end);
+        let heard = false;
+        const show = (i: number) => { if (!cancelled) { indexRef.current = i; setIndex(i); } };
+        show(start);
+        // Some voices don't report word positions: then estimate them from typical speaking speed.
+        const t0 = performance.now();
+        estimator = window.setInterval(() => {
+          if (heard) return;
+          const guess = Math.floor(((performance.now() - t0) / 1000) * 2.7 * speechRate);
+          show(Math.min(end - 1, start + guess));
+        }, 120);
+        if (text) {
+          await speak(text, speechRate, ch => {
+            heard = true;
+            let k = 0;
+            while (k + 1 < offsets.length && offsets[k + 1] <= ch) k++;
+            show(start + k);
+          });
+        }
+        window.clearInterval(estimator);
+        start = end;
+      }
+      if (!cancelled) { indexRef.current = toks.length - 1; setIndex(toks.length - 1); setIsPlaying(false); }
+    })();
+    return () => { cancelled = true; window.clearInterval(estimator); stopSpeaking(); };
+  }, [listening, speechRate]);
+
+  // Stop talking when leaving the reader
+  useEffect(() => () => stopSpeaking(), []);
+
   useEffect(() => {
     onUpdatePosition(book.id, index);
   }, [index, book.id, onUpdatePosition]);
@@ -287,7 +337,8 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
               content={book.content}
               index={index}
               wpm={settings.wpm}
-              playing={isPlaying}
+              playing={isPlaying && !readAloud}
+              follow={listening}
               onIndexChange={setIndex}
               onEnd={() => setIsPlaying(false)}
               className={`${fontClassMap[settings.fontFamily]} ${scrollSizeMap[settings.fontSize]}`}
@@ -325,6 +376,7 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
             </div>
             <div className={`flex justify-between gap-2 text-[10px] md:text-[11px] uppercase tracking-wider md:tracking-[0.2em] jetbrains-mono font-bold ${themeColors.muted}`}>
               <span>WORD {index + 1} / {words.current.length}</span>
+              {readAloud && <span className="text-cyan-500 flex items-center gap-1"><Headphones size={12} /> {speechRate.toFixed(1)}×</span>}
               <span>{Math.round((index / words.current.length) * 100)}%</span>
             </div>
           </div>
@@ -333,8 +385,8 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
         {/* Control Panel */}
         <div className={`mt-4 md:mt-10 flex flex-col items-center gap-5 md:gap-8 w-full max-w-3xl p-5 md:p-10 rounded-3xl md:rounded-[2rem] border transition-all duration-500 ${uiVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'} ${themeColors.card} ${themeColors.border} shadow-xl`}>
           <div className="flex items-center gap-8 md:gap-16">
-            {mode === 'scroll' ? (
-              <button onClick={() => changeSpeed(-25)} aria-label="Scroll slower" className={`relative z-[410] w-12 h-12 rounded-full border ${themeColors.border} ${themeColors.text} flex items-center justify-center transition-all active:scale-90`}><Minus className="w-6 h-6" /></button>
+            {showSpeedButtons ? (
+              <button onClick={() => changeSpeed(-1)} aria-label={readAloud ? 'Read slower' : 'Scroll slower'} className={`relative z-[410] w-12 h-12 rounded-full border ${themeColors.border} ${themeColors.text} flex items-center justify-center transition-all active:scale-90`}><Minus className="w-6 h-6" /></button>
             ) : (
               <button onClick={() => handleSkip(-10)} aria-label="Back 10 words" className={`${themeColors.muted} hover:text-cyan-500 transition-all hover:scale-110 active:scale-95`}><SkipBack className="w-7 h-7 md:w-8 md:h-8" /></button>
             )}
@@ -345,8 +397,8 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
             >
               {isPlaying ? <Pause className="w-8 h-8 md:w-10 md:h-10" fill="currentColor" /> : <Play className="w-8 h-8 md:w-10 md:h-10 ml-1 md:ml-2" fill="currentColor" />}
             </button>
-            {mode === 'scroll' ? (
-              <button onClick={() => changeSpeed(25)} aria-label="Scroll faster" className={`relative z-[410] w-12 h-12 rounded-full border ${themeColors.border} ${themeColors.text} flex items-center justify-center transition-all active:scale-90`}><Plus className="w-6 h-6" /></button>
+            {showSpeedButtons ? (
+              <button onClick={() => changeSpeed(1)} aria-label={readAloud ? 'Read faster' : 'Scroll faster'} className={`relative z-[410] w-12 h-12 rounded-full border ${themeColors.border} ${themeColors.text} flex items-center justify-center transition-all active:scale-90`}><Plus className="w-6 h-6" /></button>
             ) : (
               <button onClick={() => handleSkip(10)} aria-label="Forward 10 words" className={`${themeColors.muted} hover:text-cyan-500 transition-all hover:scale-110 active:scale-95`}><SkipForward className="w-7 h-7 md:w-8 md:h-8" /></button>
             )}
@@ -364,6 +416,17 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
             </div>}
             
             <div className="flex gap-3">
+              {speechAvailable && (
+                <button
+                  onClick={() => onUpdateSettings({ readAloud: !readAloud })}
+                  aria-label={readAloud ? 'Stop reading aloud' : 'Read aloud'}
+                  aria-pressed={readAloud}
+                  className={`flex items-center gap-2 px-4 md:px-6 py-2.5 rounded-xl border transition-all text-sm font-bold uppercase tracking-wider ${readAloud ? 'border-cyan-500 bg-cyan-500/10 text-cyan-500' : `${themeColors.border} ${themeColors.text} hover:bg-zinc-500/5`}`}
+                >
+                  <Headphones size={18} />
+                  <span className="hidden sm:inline">Listen</span>
+                </button>
+              )}
               <button
                 onClick={() => onUpdateSettings({ readingMode: mode === 'rsvp' ? 'scroll' : 'rsvp' })}
                 aria-label={mode === 'rsvp' ? 'Switch to scroll mode' : 'Switch to word flash mode'}
@@ -465,6 +528,41 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
                   ))}
                 </div>
               </div>
+
+              {/* Read aloud */}
+              {speechAvailable && (
+                <div className={`space-y-4 p-4 rounded-xl border-2 ${themeColors.border}`}>
+                  <button
+                    onClick={() => onUpdateSettings({ readAloud: !readAloud })}
+                    role="switch"
+                    aria-checked={readAloud}
+                    className="w-full flex items-center justify-between gap-4 text-left"
+                  >
+                    <span>
+                      <span className={`flex items-center gap-2 font-bold text-sm ${themeColors.text}`}><Headphones size={16} /> Read aloud</span>
+                      <span className={`block text-xs ${themeColors.muted}`}>Your phone's voice reads the book while the words follow along</span>
+                    </span>
+                    <span className={`shrink-0 w-12 h-7 rounded-full p-1 transition-colors ${readAloud ? 'bg-cyan-600' : 'bg-zinc-500/40'}`}>
+                      <span className={`block w-5 h-5 rounded-full bg-white transition-transform ${readAloud ? 'translate-x-5' : ''}`} />
+                    </span>
+                  </button>
+                  {readAloud && (
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className={`font-bold text-xs ${themeColors.muted}`}>VOICE SPEED</span>
+                        <span className="text-lg font-black text-cyan-500 jetbrains-mono">{speechRate.toFixed(1)}×</span>
+                      </div>
+                      <input
+                        type="range" min="0.5" max="2.5" step="0.1"
+                        value={speechRate}
+                        aria-label="Voice speed"
+                        onChange={(e) => onUpdateSettings({ speechRate: parseFloat(e.target.value) })}
+                        className="w-full accent-cyan-600 h-2 bg-zinc-500/20 rounded-lg appearance-none cursor-pointer"
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Word gap */}
               <button

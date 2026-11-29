@@ -7,6 +7,8 @@ interface ScrollTextProps {
   index: number;
   wpm: number;
   playing: boolean;
+  /** Read-aloud mode: the voice moves `index`, and the text glides to follow it */
+  follow?: boolean;
   onIndexChange: (index: number) => void;
   onEnd: () => void;
   className: string;
@@ -36,7 +38,7 @@ const buildParas = (content: string): Para[] => {
  * from the WPM, driven by requestAnimationFrame and written straight to the
  * transform so React never re-renders mid-scroll.
  */
-const ScrollText: React.FC<ScrollTextProps> = ({ content, index, wpm, playing, onIndexChange, onEnd, className, textClass, onClick }) => {
+const ScrollText: React.FC<ScrollTextProps> = ({ content, index, wpm, playing, follow = false, onIndexChange, onEnd, className, textClass, onClick }) => {
   const paras = useMemo(() => buildParas(content), [content]);
   const total = paras.length ? paras[paras.length - 1].start + paras[paras.length - 1].count : 0;
 
@@ -46,6 +48,7 @@ const ScrollText: React.FC<ScrollTextProps> = ({ content, index, wpm, playing, o
   const pos = useRef(0);          // content y-coordinate sitting on the centre line
   const paraIdx = useRef(0);      // paragraph containing pos (search hint)
   const reported = useRef(index); // last index we told the parent about
+  const target = useRef<number | null>(null); // where follow mode is gliding to
   const callbacks = useRef({ onIndexChange, onEnd });
   callbacks.current = { onIndexChange, onEnd };
 
@@ -95,8 +98,32 @@ const ScrollText: React.FC<ScrollTextProps> = ({ content, index, wpm, playing, o
   // Position on mount, and re-anchor when the text or its size changes.
   useLayoutEffect(() => { jumpTo(reported.current); }, [paras, className]);
 
-  // Seeks from outside (progress bar, restart) jump straight there.
-  useLayoutEffect(() => { if (index !== reported.current) jumpTo(index); }, [index]);
+  // Seeks from outside (progress bar, restart) jump straight there; in follow mode the text glides instead.
+  useLayoutEffect(() => {
+    if (index === reported.current) return;
+    if (follow) { target.current = posForIndex(index); reported.current = index; }
+    else jumpTo(index);
+  }, [index]);
+
+  // Follow loop: ease toward the word being spoken, so the page drifts rather than hops.
+  useEffect(() => {
+    if (!follow || !paras.length) return;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (target.current !== null) {
+        const d = target.current - pos.current;
+        if (Math.abs(d) > lineHeight() * 6) pos.current = target.current; // a seek: jump
+        else pos.current += d * Math.min(1, dt * 2.5);
+        apply();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); target.current = null; };
+  }, [follow, paras]);
 
   useEffect(() => {
     const onResize = () => jumpTo(reported.current);

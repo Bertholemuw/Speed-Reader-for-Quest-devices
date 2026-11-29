@@ -26,6 +26,10 @@ export interface UserSettings {
   readingMode: ReadingMode;
   /** Word-flash mode: blank frame between words to stop ghosting at high WPM */
   wordGap?: boolean;
+  /** Read the book aloud with the device's voice */
+  readAloud?: boolean;
+  /** Voice speed, 1 = normal */
+  speechRate?: number;
   fontSize: FontSize;
   fontFamily: FontType;
   theme: ThemeType;
