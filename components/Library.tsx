@@ -6,6 +6,7 @@ import { tokenize } from '../services/tokenize';
 import { Plus, Trash2, FileText, Upload, BookOpen, Clock, X, Globe, Loader2, Info, Play } from 'lucide-react';
 import GutenbergExplorer from './GutenbergExplorer';
 import { extractTextFromEpub } from '../services/epubService';
+import { extractTextFromPdf } from '../services/pdfService';
 import { useBackHandler } from '../services/backButton';
 
 interface LibraryProps {
@@ -20,6 +21,7 @@ const Library: React.FC<LibraryProps> = ({ books, onSelect, onDelete, onAdd, the
   const [isAdding, setIsAdding] = useState(false);
   const [isExploring, setIsExploring] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [progress, setProgress] = useState('');
   const [newTitle, setNewTitle] = useState('');
   const [newContent, setNewContent] = useState('');
   const [detailsBook, setDetailsBook] = useState<Book | null>(null);
@@ -39,8 +41,14 @@ const Library: React.FC<LibraryProps> = ({ books, onSelect, onDelete, onAdd, the
     if (!file) return;
 
     setIsProcessing(true);
+    setProgress('');
+    e.target.value = '';
     try {
-      if (file.name.toLowerCase().endsWith('.epub')) {
+      const name = file.name.toLowerCase();
+      if (name.endsWith('.pdf') || file.type === 'application/pdf') {
+        const { title, content } = await extractTextFromPdf(file, (p, total) => setProgress(`Page ${p} of ${total}`));
+        onAdd(title, content);
+      } else if (name.endsWith('.epub')) {
         const { title, content } = await extractTextFromEpub(file);
         onAdd(title, content);
       } else {
@@ -54,7 +62,8 @@ const Library: React.FC<LibraryProps> = ({ books, onSelect, onDelete, onAdd, the
       setIsAdding(false);
     } catch (err) {
       console.error("File processing error", err);
-      alert("Error processing file. Ensure it's a valid .txt or .epub file.");
+      const msg = err instanceof Error && err.message.startsWith('This PDF') ? err.message : "Error processing file. Ensure it's a valid .txt, .epub or .pdf file.";
+      alert(msg);
     } finally {
       setIsProcessing(false);
     }
@@ -81,7 +90,7 @@ const Library: React.FC<LibraryProps> = ({ books, onSelect, onDelete, onAdd, the
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <section className="space-y-4">
           <h2 className={`text-3xl md:text-5xl font-bold tracking-tight ${themeColors.text}`}>Your Knowledge Base</h2>
-          <p className={`${themeColors.muted} text-base md:text-lg max-w-2xl`}>Speed read your local EPUB/TXT files or discover classics directly from Project Gutenberg.</p>
+          <p className={`${themeColors.muted} text-base md:text-lg max-w-2xl`}>Speed read your local EPUB, PDF and TXT files or discover classics directly from Project Gutenberg.</p>
         </section>
         
         <button 
@@ -160,15 +169,16 @@ const Library: React.FC<LibraryProps> = ({ books, onSelect, onDelete, onAdd, the
                    <div className="flex flex-col items-center gap-4">
                      <Loader2 className="animate-spin text-cyan-500" size={48} />
                      <p className="text-zinc-500 font-bold">Unpacking Ebook...</p>
+                     {progress && <p className="text-zinc-500 text-sm tabular-nums">{progress}</p>}
                    </div>
                 ) : (
                   <>
                     <Upload className="text-cyan-500" size={48} />
                     <div className="text-center">
-                      <p className={`${themeColors.text} font-bold text-lg`}>Choose an .epub or .txt file</p>
+                      <p className={`${themeColors.text} font-bold text-lg`}>Choose an .epub, .pdf or .txt file</p>
                       <p className={`${themeColors.muted} text-sm`}>From your device storage</p>
                     </div>
-                    <input type="file" accept=".txt,.epub" onChange={handleFileUpload} className="absolute inset-0 opacity-0 cursor-pointer" />
+                    <input type="file" accept=".txt,.epub,.pdf,application/pdf" onChange={handleFileUpload} className="absolute inset-0 opacity-0 cursor-pointer" />
                   </>
                 )}
               </div>
