@@ -1,17 +1,18 @@
 
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { Book, FlashWord, UserSettings, ThemeType, FontType, FontSize, ReadingMode } from '../types';
 import ScrollText from './ScrollText';
 import { 
   Play, Pause, RotateCcw, SkipBack, SkipForward, 
   Settings2, ChevronLeft, BrainCircuit, MessageSquareText,
-  Type, FastForward, X, Maximize, Minimize, Zap, AlignJustify, Minus, Plus, Headphones
+  Type, FastForward, X, Maximize, Minimize, Zap, AlignJustify, Minus, Plus, Headphones, BookOpen, ChevronsRight
 } from 'lucide-react';
 import { KeepAwake } from '@capacitor-community/keep-awake';
 import { summarizePassage, explainWord, aiAvailable } from '../services/geminiService';
 import { useBackHandler } from '../services/backButton';
 import { isNative } from '../services/platform';
 import { tokenize } from '../services/tokenize';
+import { findStoryStart } from '../services/storyStart';
 import { speak, stopSpeaking, speechAvailable, chunkEnd, chunkText } from '../services/speech';
 
 interface ReaderProps {
@@ -48,6 +49,9 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
   const orpRef = useRef<HTMLSpanElement>(null);
   const suffixRef = useRef<HTMLSpanElement>(null);
   const indexRef = useRef(index);
+  // Where the story proper begins, past the licence, title page and contents
+  const storyStart = useMemo(() => findStoryStart(book.content), [book.content]);
+  const showSkipToStory = !isPlaying && storyStart !== null && index < storyStart.index - 10;
 
   // Optimal Recognition Point: the letter the eye should fix on
   const getFlashWord = (word: string): FlashWord => {
@@ -384,6 +388,20 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
 
         {/* Control Panel */}
         <div className={`mt-4 md:mt-10 flex flex-col items-center gap-5 md:gap-8 w-full max-w-3xl p-5 md:p-10 rounded-3xl md:rounded-[2rem] border transition-all duration-500 ${uiVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'} ${themeColors.card} ${themeColors.border} shadow-xl`}>
+          {showSkipToStory && storyStart && (
+            <button
+              onClick={() => setIndex(storyStart.index)}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-cyan-600/10 border border-cyan-600/30 text-cyan-500 hover:bg-cyan-600/20 transition-all active:scale-[0.98] text-left"
+            >
+              <BookOpen size={20} className="shrink-0" />
+              <span className="flex-1 min-w-0">
+                <span className="block font-bold text-sm">Skip to the start of the story</span>
+                <span className={`block text-xs truncate ${themeColors.muted}`}>{storyStart.label}</span>
+              </span>
+              <ChevronsRight size={20} className="shrink-0" />
+            </button>
+          )}
+
           <div className="flex items-center gap-8 md:gap-16">
             {showSpeedButtons ? (
               <button onClick={() => changeSpeed(-1)} aria-label={readAloud ? 'Read slower' : 'Scroll slower'} className={`relative z-[410] w-12 h-12 rounded-full border ${themeColors.border} ${themeColors.text} flex items-center justify-center transition-all active:scale-90`}><Minus className="w-6 h-6" /></button>
@@ -403,6 +421,33 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
               <button onClick={() => handleSkip(10)} aria-label="Forward 10 words" className={`${themeColors.muted} hover:text-cyan-500 transition-all hover:scale-110 active:scale-95`}><SkipForward className="w-7 h-7 md:w-8 md:h-8" /></button>
             )}
             <button onClick={handleReset} aria-label="Restart" className={`${themeColors.muted} hover:text-red-500 transition-all hover:scale-110 active:scale-95`}><RotateCcw className="w-7 h-7 md:w-8 md:h-8" /></button>
+          </div>
+
+          {/* Speed slider, right on the reading screen (WPM, or voice speed in Listen mode) */}
+          <div className="w-full md:px-8 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className={`flex items-center gap-2 font-bold text-xs tracking-wider ${themeColors.muted}`}>
+                {readAloud ? <><Headphones size={14} /> VOICE SPEED</> : <><FastForward size={14} /> SPEED</>}
+              </span>
+              <span className="text-xl font-black text-cyan-500 jetbrains-mono">
+                {readAloud ? `${speechRate.toFixed(1)}×` : <>{settings.wpm} <span className="text-xs">WPM</span></>}
+              </span>
+            </div>
+            {readAloud ? (
+              <input
+                type="range" min="0.5" max="2.5" step="0.1" value={speechRate}
+                aria-label="Voice speed"
+                onChange={(e) => onUpdateSettings({ speechRate: parseFloat(e.target.value) })}
+                className="w-full accent-cyan-600 h-8 cursor-pointer"
+              />
+            ) : (
+              <input
+                type="range" min="100" max="1500" step="25" value={settings.wpm}
+                aria-label="Words per minute"
+                onChange={(e) => onUpdateSettings({ wpm: parseInt(e.target.value) })}
+                className="w-full accent-cyan-600 h-8 cursor-pointer"
+              />
+            )}
           </div>
 
           <div className={`flex flex-wrap items-center gap-3 md:gap-6 w-full md:px-8 border-t ${themeColors.border} pt-5 md:pt-8 justify-center md:justify-between`}>
