@@ -44,9 +44,12 @@ export const findStoryStart = (content: string): StoryStart | null => {
   let found = -1;
   seen = 0;
   for (let i = from; i < paras.length && seen < SEARCH_WORDS; seen += counts[i], i++) {
-    if (counts[i] > 12 || !FIRST.test(paras[i])) continue;
+    if (!FIRST.test(paras[i])) continue;
+    // A long paragraph only counts if it opens with a real heading word, not a numbered point like "1. The..."
+    if (counts[i] > 12 && !/^(?:chapter|letter|stave|book|part|canto|prologue)\b/i.test(paras[i])) continue;
     // Real chapter, or a contents-page line? Count words up to the next heading.
-    let run = 0;
+    // (Some books run the heading into the first paragraph: "Chapter I. My father's family name...")
+    let run = counts[i] > 12 ? counts[i] : 0;
     for (let j = i + 1; j < paras.length && run < MIN_STORY_WORDS; j++) {
       if (isHeading(j)) break;
       run += counts[j];
@@ -62,6 +65,12 @@ export const findStoryStart = (content: string): StoryStart | null => {
 
   let index = 0;
   for (let i = 0; i < found; i++) index += tokenize(paras[i]).length;
-  const label = paras[found].length > 48 ? paras[found].slice(0, 46).trimEnd() + '…' : paras[found];
-  return { index, label: counts[found] <= 12 ? label : 'Start of the book' };
+  let label = paras[found];
+  if (counts[found] > 12) {
+    // Heading run into the text: keep just "Chapter I." / "Letter 1" etc.
+    const m = label.match(/^\S+(?:\s+\S+)?[.:]?/);
+    label = FIRST.test(label) && m ? m[0] : 'Start of the book';
+  }
+  if (label.length > 48) label = label.slice(0, 46).trimEnd() + '…';
+  return { index, label };
 };
