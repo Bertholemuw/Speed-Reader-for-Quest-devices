@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { Book, SpritzWord, UserSettings, ThemeType, FontType, FontSize, ReadingMode } from '../types';
+import { Book, FlashWord, UserSettings, ThemeType, FontType, FontSize, ReadingMode } from '../types';
 import ScrollText from './ScrollText';
 import { 
   Play, Pause, RotateCcw, SkipBack, SkipForward, 
@@ -49,8 +49,8 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
   const suffixRef = useRef<HTMLSpanElement>(null);
   const indexRef = useRef(index);
 
-  // Spritz Logic: Optimal Recognition Point calculation
-  const getSpritzWord = (word: string): SpritzWord => {
+  // Optimal Recognition Point: the letter the eye should fix on
+  const getFlashWord = (word: string): FlashWord => {
     if (!word) return { prefix: '', orp: '', suffix: '' };
     let orpIndex = 0;
     const len = word.length;
@@ -174,7 +174,7 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
     let raf = 0;
 
     const paint = (i: number) => {
-      const w = getSpritzWord(words.current[i]);
+      const w = getFlashWord(words.current[i]);
       if (prefixRef.current) prefixRef.current.textContent = w.prefix;
       if (orpRef.current) orpRef.current.textContent = w.orp;
       if (suffixRef.current) suffixRef.current.textContent = w.suffix;
@@ -279,7 +279,7 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
     setIndex(Math.round(ratio * (words.current.length - 1)));
   };
 
-  const currentSpritz = getSpritzWord(words.current[index]);
+  const currentWord = getFlashWord(words.current[index]);
 
   // CSS Mapping
   const fontClassMap: Record<FontType, string> = {
@@ -352,13 +352,13 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
           >
             <div className={`${fontClassMap[settings.fontFamily]} ${sizeClassMap[settings.fontSize]} flex items-center justify-start w-full relative pl-[35%] font-black tracking-tight`}>
               <span ref={prefixRef} className={`${themeColors.muted} absolute right-[65%] text-right whitespace-nowrap`}>
-                {flashing ? null : currentSpritz.prefix}
+                {flashing ? null : currentWord.prefix}
               </span>
               <span ref={orpRef} className={themeColors.accent}>
-                {flashing ? null : currentSpritz.orp}
+                {flashing ? null : currentWord.orp}
               </span>
               <span ref={suffixRef} className={themeColors.text}>
-                {flashing ? null : currentSpritz.suffix}
+                {flashing ? null : currentWord.suffix}
               </span>
             </div>
           </div>

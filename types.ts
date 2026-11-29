@@ -43,7 +43,7 @@ export interface ReaderState {
   currentBook: Book | null;
 }
 
-export interface SpritzWord {
+export interface FlashWord {
   prefix: string;
   orp: string;
   suffix: string;

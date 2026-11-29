@@ -1,6 +1,6 @@
-# RSVP Speed Reader (Meta Quest + Android)
+# Lumen – speed reader (Android, Meta Quest, web)
 
-A Spritz-style RSVP speed reader: words flash one at a time with the optimal recognition point highlighted.
+A speed reader: words flash one at a time with the optimal recognition point highlighted, plus auto-scroll and read-aloud modes.
 Import EPUB/TXT files, paste text, or pull classics from Project Gutenberg. Optional Gemini-powered
 summaries and word definitions.
 

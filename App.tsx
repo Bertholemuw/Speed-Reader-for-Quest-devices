@@ -3,8 +3,9 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { Book, BookMeta, UserSettings } from './types';
 import Library from './components/Library';
+import LumenLogo from './components/LumenLogo';
 import Reader from './components/Reader';
-import { BookOpen, Library as LibraryIcon, Sparkles } from 'lucide-react';
+import { Library as LibraryIcon, Sparkles } from 'lucide-react';
 import { loadBooks, saveBook, deleteBook } from './services/storage';
 import { TOKENIZER_VERSION } from './services/tokenize';
 import { installBackButton, useBackHandler, exitApp } from './services/backButton';
@@ -151,11 +152,9 @@ const App: React.FC = () => {
         'bg-zinc-100/50 border-zinc-200'
       }`}>
         <div className="flex items-center gap-2 md:gap-3">
-          <div className="w-8 h-8 md:w-10 md:h-10 bg-cyan-600 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(8,145,178,0.5)]">
-            <BookOpen className="text-white w-5 h-5 md:w-6 md:h-6" />
-          </div>
+          <LumenLogo className="w-8 h-8 md:w-10 md:h-10 rounded-lg shadow-[0_0_15px_rgba(8,145,178,0.5)]" />
           <h1 className="text-lg md:text-2xl font-bold tracking-tight bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-            RSVP Reader
+            Lumen
           </h1>
         </div>
 

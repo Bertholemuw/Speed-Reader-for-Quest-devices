@@ -1,4 +1,4 @@
-// Splits book text into the units the RSVP reader flashes one at a time.
+// Splits book text into the units the word-flash reader shows one at a time.
 
 /** Bump when the splitting rules change, so saved positions can be migrated. */
 export const TOKENIZER_VERSION = 2;

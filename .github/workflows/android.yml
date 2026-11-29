@@ -31,5 +31,5 @@ jobs:
         run: ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: rsvp-speed-reader-debug-apk
+          name: lumen-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk

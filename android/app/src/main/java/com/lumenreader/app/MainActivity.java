@@ -1,4 +1,4 @@
-package com.rsvp.speedreader;
+package com.lumenreader.app;
 
 import com.getcapacitor.BridgeActivity;
 

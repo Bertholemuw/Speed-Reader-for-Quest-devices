@@ -1,5 +1,5 @@
 {
-  "name": "rsvp-speed-reader",
+  "name": "lumen-reader",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -27,6 +27,7 @@
     "react-dom": "^19.2.3"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^7.6.11",
     "@types/node": "^22.14.0",
     "@vitejs/plugin-react": "^5.0.0",

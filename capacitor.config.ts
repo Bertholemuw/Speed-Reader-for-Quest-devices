@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.rsvp.speedreader',
-  appName: 'RSVP Speed Reader',
+  appId: 'com.lumenreader.app',
+  appName: 'Lumen',
   webDir: 'dist',
   android: {
     // Keep content clear of the status/navigation bars on edge-to-edge Android 15+.
