@@ -1,5 +1,5 @@
 {
-  "name": "Quest RSVP Speed Reader",
-  "description": "An immersive, high-speed RSVP (Rapid Serial Visual Representation) reader optimized for Meta Quest 3, featuring Spritz-style word flashing and Gemini-powered smart summarization.",
+  "name": "Lumen",
+  "description": "Lumen: a speed reader for Android and Meta Quest with word flash, auto-scroll and read-aloud modes, a built-in Project Gutenberg library, and EPUB/PDF/TXT import.",
   "requestFramePermissions": []
 }

@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# generated from the SVGs by @capacitor/assets
+assets/*.png
