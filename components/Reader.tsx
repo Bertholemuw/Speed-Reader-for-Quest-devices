@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { Book, FlashWord, UserSettings, ThemeType, FontType, FontSize, ReadingMode } from '../types';
 import ScrollText from './ScrollText';
+import VoicePicker from './VoicePicker';
 import { 
   Play, Pause, RotateCcw, SkipBack, SkipForward, 
   Settings2, ChevronLeft, BrainCircuit, MessageSquareText,
@@ -247,7 +248,7 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
             let k = 0;
             while (k + 1 < offsets.length && offsets[k + 1] <= ch) k++;
             show(start + k);
-          });
+          }, settings.voiceId);
         }
         window.clearInterval(estimator);
         start = end;
@@ -255,7 +256,7 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
       if (!cancelled) { indexRef.current = toks.length - 1; setIndex(toks.length - 1); setIsPlaying(false); }
     })();
     return () => { cancelled = true; window.clearInterval(estimator); stopSpeaking(); };
-  }, [listening, speechRate]);
+  }, [listening, speechRate, settings.voiceId]);
 
   // Stop talking when leaving the reader
   useEffect(() => () => stopSpeaking(), []);
@@ -404,7 +405,7 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
 
           <div className="flex items-center gap-8 md:gap-16">
             {showSpeedButtons ? (
-              <button onClick={() => changeSpeed(-1)} aria-label={readAloud ? 'Read slower' : 'Scroll slower'} className={`relative z-[410] w-12 h-12 rounded-full border ${themeColors.border} ${themeColors.text} flex items-center justify-center transition-all active:scale-90`}><Minus className="w-6 h-6" /></button>
+              <button onClick={() => changeSpeed(-1)} aria-label={readAloud ? 'Read slower' : 'Scroll slower'} className={`relative ${isPlaying ? "z-[410]" : ""} w-12 h-12 rounded-full border ${themeColors.border} ${themeColors.text} flex items-center justify-center transition-all active:scale-90`}><Minus className="w-6 h-6" /></button>
             ) : (
               <button onClick={() => handleSkip(-10)} aria-label="Back 10 words" className={`${themeColors.muted} hover:text-cyan-500 transition-all hover:scale-110 active:scale-95`}><SkipBack className="w-7 h-7 md:w-8 md:h-8" /></button>
             )}
@@ -416,7 +417,7 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
               {isPlaying ? <Pause className="w-8 h-8 md:w-10 md:h-10" fill="currentColor" /> : <Play className="w-8 h-8 md:w-10 md:h-10 ml-1 md:ml-2" fill="currentColor" />}
             </button>
             {showSpeedButtons ? (
-              <button onClick={() => changeSpeed(1)} aria-label={readAloud ? 'Read faster' : 'Scroll faster'} className={`relative z-[410] w-12 h-12 rounded-full border ${themeColors.border} ${themeColors.text} flex items-center justify-center transition-all active:scale-90`}><Plus className="w-6 h-6" /></button>
+              <button onClick={() => changeSpeed(1)} aria-label={readAloud ? 'Read faster' : 'Scroll faster'} className={`relative ${isPlaying ? "z-[410]" : ""} w-12 h-12 rounded-full border ${themeColors.border} ${themeColors.text} flex items-center justify-center transition-all active:scale-90`}><Plus className="w-6 h-6" /></button>
             ) : (
               <button onClick={() => handleSkip(10)} aria-label="Forward 10 words" className={`${themeColors.muted} hover:text-cyan-500 transition-all hover:scale-110 active:scale-95`}><SkipForward className="w-7 h-7 md:w-8 md:h-8" /></button>
             )}
@@ -605,6 +606,16 @@ const Reader: React.FC<ReaderProps> = ({ book, onUpdatePosition, onClose, settin
                         className="w-full accent-cyan-600 h-2 bg-zinc-500/20 rounded-lg appearance-none cursor-pointer"
                       />
                     </div>
+                  )}
+                  {readAloud && (
+                    <VoicePicker
+                      value={settings.voiceId}
+                      rate={speechRate}
+                      onChange={voiceId => onUpdateSettings({ voiceId })}
+                      text={themeColors.text}
+                      muted={themeColors.muted}
+                      border={themeColors.border}
+                    />
                   )}
                 </div>
               )}

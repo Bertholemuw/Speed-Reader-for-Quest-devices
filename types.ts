@@ -30,6 +30,8 @@ export interface UserSettings {
   readAloud?: boolean;
   /** Voice speed, 1 = normal */
   speechRate?: number;
+  /** Chosen read-aloud voice (engine voice name); unset = device default */
+  voiceId?: string;
   fontSize: FontSize;
   fontFamily: FontType;
   theme: ThemeType;
