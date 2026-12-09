@@ -696,7 +696,7 @@ const CQP=(()=>{
   return{build,person,prep,cr:id=>CR[id],mk,ramp,dz,hs,sh,pen,ball}
 })();
 MAKE.critters=()=>{
-  const{TY,EFF,SP,IDS,DESC,svg}=CQ,A=CQA,T=16,VW=15,VH=13,MS=150;
+  const{TY,EFF,SP,IDS,DESC,svg}=CQ,A=CQA,T=16,VW=15,MS=150;let VH=13;
   const MAP=[
 '######################',
 '#ff.r..gggggggg..r.ff#',
@@ -789,6 +789,7 @@ MAKE.critters=()=>{
   let cv,x;
   function world(){mode='map';A.music(py>=24?'town':'field');
     root.innerHTML=`<div class="cqhud"><button id="tmb">Team</button><button id="bgb">Bag</button><button id="dxb">Dex</button><span class="cqcoin" id="cn"></span><button class="cqmute" id="snd" aria-label="Sound">${A.on?'♪':'♪̸'}</button></div><div class="cqw"><div class="cqtoast" id="tst"></div><div class="cqdlg" id="dlg"></div></div><div class="cqctl"><div class="dpad cqpad"><button data-d="up" aria-label="Up">▲</button><button data-d="left" aria-label="Left">◀</button><button data-d="down" aria-label="Down">▼</button><button data-d="right" aria-label="Right">▶</button></div><button class="cqa" id="abtn" aria-label="Talk">A</button></div>`;
+    {const wr=root.querySelector('.cqw').getBoundingClientRect(),ch=root.querySelector('.cqctl').getBoundingClientRect().height,av=innerHeight-wr.top-ch-28;VH=Math.max(13,Math.min(22,Math.floor(av/(wr.width/VW))));PH=VH*T}
     cv=document.createElement('canvas');cv.width=VW*T;cv.height=VH*T;cv.className='cqpx';cv.style.maxWidth=`min(100%, calc((100vh - 230px) * ${VW/VH}))`;x=cv.getContext('2d');root.querySelector('.cqw').prepend(cv);hud();
     const pad=root.querySelector('.cqpad');
     pad.addEventListener('pointerdown',e=>{const d=e.target.dataset.d;if(!d)return;e.preventDefault();held=d;if(mode==='talk'&&adv)adv();else tryMove(d)});
@@ -851,7 +852,7 @@ MAKE.critters=()=>{
   function wander(now){if(now-wanderT<900||mode!=='map')return;wanderT=now;for(const n of NPC){if(n.k!=='v'||Math.random()<.6||n.mt&&now-n.mt<400)continue;const ds=['up','down','left','right'],d=ds[rnd(4)],[dx,dy]=V[d],nx=n.x+dx,ny=n.y+dy;n.f=d;
       if(Math.abs(nx-n.hx)>2||Math.abs(ny-n.hy)>2||solidAt(nx,ny)||npcAt(nx,ny)||(nx===px&&ny===py)||(moving&&nx===fx0&&ny===fy0))continue;n.ox=n.x;n.oy=n.y;n.x=nx;n.y=ny;n.mt=now}}
   let camx=0,camy=0,stepN=0;
-  const PW=VW*T,PH=VH*T,GRASSY=t=>!'pgb=~'.includes(t);
+  let PW=VW*T,PH=VH*T;const GRASSY=t=>!'pgb=~'.includes(t);
   const PEOPLE={me:{head:'cap',h:'#e83838',k:'#a82020',c:'#3868e0',b:'#e04030'},rv:{head:'spiky',h:'#14a3a3',c:'#26324e',p:'#4a4e66',b:'#3a3a4a'},ch:{h:'#ffd43b',c:'#7a3fe0',p:'#2a2450',b:'#ffd43b',cape:'#5a2ab0'}};
   const pspr=n=>n?CQP.person(n.id,n.k==='rv'?PEOPLE.rv:n.k==='ch'?PEOPLE.ch:{h:{v1:'#d8d8e0',v2:'#5a3018',v3:'#3a2a1a',v4:'#9aa0aa',t1:'#7a4a24',t2:'#1a2a5a',t3:'#2a1a12'}[n.id]||'#5a3018',c:n.c}):CQP.person('me',PEOPLE.me);
   const PROPS=[];for(let y=0;y<MH;y++)for(let x2=0;x2<MW;x2++){const t=tile(x2,y);if('#rFsHLh'.includes(t))PROPS.push({x:x2,y,t})}
@@ -917,13 +918,13 @@ MAKE.critters=()=>{
   const say=async(t,ms)=>{const l=$('#cql');if(!l)return;let skip=false;l.onclick=()=>skip=true;for(let i=1;i<=t.length;i++){if(skip||RM){l.textContent=t;break}l.textContent=t.slice(0,i);if(i%4===1)A.sfx('blip');await wait(14)}
     await wait(skip?Math.min(500,ms||600):(ms||Math.min(1100,450+t.length*8)))};
   /* pixel battle scene: 256x224 canvas, parallax layers, drifting camera, pixel particles */
-  const BW=256,BH=224,BASE={foe:[184,98],me:[72,198]},FT={foe:68,me:90};
+  const BW=256;let BH=224,HZ=104;const BASE={foe:[184,98],me:[72,198]},FT={foe:68,me:90};
   let SC=null,braf=0;
   const bgCache={};
-  function bgFor(zone){if(bgCache[zone])return bgCache[zone];const{mk,pen,ramp,dz,hs,ball}=CQP,sum=zone==='summit',W2=BW+48;
-    const sky=mk(W2,110),p=pen(sky),SK=sum?['#2a2470','#3f3594','#6a54b8','#9c84d8','#d0b8ee']:['#3a84e8','#5aa0f4','#7cbcff','#a8d6ff','#d4ecff'];
-    for(let y=0;y<110;y++)for(let i=0;i<W2;i++)p(i,y,ramp(SK,y/104,i,y));
-    if(sum)for(let k=0;k<40;k++)p(hs(k,1)*W2|0,hs(1,k)*50|0,hs(k,k)>.7?'#ffffff':'#c8c0ff');
+  function bgFor(zone){const key=zone+BH;if(bgCache[key])return bgCache[key];const{mk,pen,ramp,dz,hs,ball}=CQP,sum=zone==='summit',W2=BW+48;
+    const sky=mk(W2,HZ+6),p=pen(sky),SK=sum?['#2a2470','#3f3594','#6a54b8','#9c84d8','#d0b8ee']:['#3a84e8','#5aa0f4','#7cbcff','#a8d6ff','#d4ecff'];
+    for(let y=0;y<HZ+6;y++)for(let i=0;i<W2;i++)p(i,y,ramp(SK,y/HZ,i,y));
+    if(sum)for(let k=0;k<40;k++)p(hs(k,1)*W2|0,hs(1,k)*(HZ-54)|0,hs(k,k)>.7?'#ffffff':'#c8c0ff');
     else{ball(p,40,22,9,9,['#fff2a0','#fff8d0','#ffffff'],-.3,-.3,.4)}
     const far=mk(W2,110),q=pen(far),FC=sum?['#5a4e96','#7a6cb4','#a294d0','#f2eeff']:['#4c8ac8','#6aa4dc','#8cc0ec'];
     if(sum){for(const[cx,h,w]of[[30,58,46],[110,78,60],[200,62,50],[270,70,44]])for(let y=104-h;y<104;y++){const half=(y-(104-h))/h*w;for(let i=Math.round(cx-half);i<cx+half;i++){const snow=y<104-h*.62+(hs(i,3)*3|0);q(i,y,snow?(i<cx?FC[3]:'#d6d0ee'):ramp(FC.slice(0,3),.9-(i-cx+half)/(half*2)*.7,i,y))}}}
@@ -932,13 +933,14 @@ MAKE.critters=()=>{
     const near=mk(W2,40),r=pen(near),NC=sum?['#8e86b4','#aaa2cc','#c6c0dd']:['#3f8a34','#55a446','#72bc58'];
     for(let i=0;i<W2;i++){const h=10+Math.sin(i/14)*5+Math.sin(i/5)*1.5;for(let y=Math.round(40-h);y<40;y++)r(i,y,ramp(NC,1-(y-(40-h))/h,i,y))}
     if(!sum)for(let i=4;i<W2;i+=19+(hs(i,2)*12|0)){const tr=CQP.build().tree;near.getContext('2d').drawImage(tr,i,40-30-(hs(i,5)*6|0))}
-    const gr=mk(BW,BH-104),g=pen(gr),GC=sum?['#b6aed4','#c4bce0','#d4cdea']:['#6cbc50','#7cc85c','#8cd468'];
-    for(let y=0;y<BH-104;y++){const b=Math.floor(Math.sqrt(y*3.2));for(let i=0;i<BW;i++)g(i,y,ramp(GC,b%2?.2:.85,i,y))}
+    const gr=mk(BW,BH-HZ+4),g=pen(gr),GC=sum?['#b6aed4','#c4bce0','#d4cdea']:['#6cbc50','#7cc85c','#8cd468'];
+    for(let y=0;y<BH-HZ+4;y++){const b=Math.floor(Math.sqrt(y*3.2));for(let i=0;i<BW;i++)g(i,y,ramp(GC,b%2?.2:.85,i,y))}
+    for(let k=0;k<(BH-HZ)*.35;k++){const tx=hs(k,7)*BW|0,ty=8+(hs(7,k)*(BH-HZ-12)|0),sz=ty>40?1:0;if(sum){g(tx,ty,'#a69ec8',2+sz,1);g(tx,ty-1,'#e8e4f6',1+sz,1)}else{const d='#4f9a3e',l='#a6e07a';g(tx,ty,d);g(tx+1,ty-1-sz,d);g(tx+2,ty,d);g(tx+3,ty-1,d);g(tx+4,ty,d);g(tx+1,ty-2-sz,l);g(tx+3,ty-2,l);if(hs(k,3)>.85){g(tx+6,ty-2,'#fff6f0');g(tx+5,ty-1,'#ff7ab8');g(tx+7,ty-1,'#ff7ab8');g(tx+6,ty-1,'#ffd43b')}}}
     const plat=(rx,ry)=>{const c=mk(rx*2+4,ry*2+8),pp=pen(c),PC=sum?['#7a72a0','#9890bc','#b8b0d6','#dcd6f0']:['#3f7e32','#5a9e44','#7cc05a','#a2dc7a'];
       for(let y=-ry;y<=ry+5;y++)for(let i=-rx;i<=rx;i++){const top=(i/rx)**2+(y/ry)**2,side=(i/rx)**2+((y-5)/ry)**2;
         if(top<=1)pp(i+rx+2,y+ry+2,ramp(PC.slice(1),.95-top*.7+(-y/ry)*.15,i,y));else if(side<=1&&y>0)pp(i+rx+2,y+ry+2,dz(i,y,.5)?PC[0]:sum?'#6a6290':'#7a5a3a')}
       return c};
-    return bgCache[zone]={sky,far,near,gr,pf:plat(52,13),pm:plat(68,17),sum}}
+    return bgCache[key]={sky,far,near,gr,pf:plat(52,13),pm:plat(68,17),sum}}
   function scene(zone){const cv2=root.querySelector('.cqsc');if(!cv2)return;const c=cv2.getContext('2d');c.imageSmoothingEnabled=false;
     SC={c,cv:cv2,bg:bgFor(zone),t0:performance.now(),foe:{id:null,hide:false,a:null},me:{id:null,hide:true,a:null},parts:[],shots:[],orb:null,flash:0,shake:0};
     cancelAnimationFrame(braf);const loop=()=>{if(!SC||!SC.cv.isConnected){braf=0;return}drawScene(performance.now());braf=requestAnimationFrame(loop)};loop()}
@@ -965,7 +967,7 @@ MAKE.critters=()=>{
   function pline(c,x0,y0,x1,y1,s,col){c.fillStyle=col;const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))|0||1;for(let i=0;i<=n;i++)c.fillRect(Math.round(x0+(x1-x0)*i/n-s/2),Math.round(y0+(y1-y0)*i/n-s/2),s,s)}
   function drawScene(now){const c=SC.c,G2=SC.bg,t=now-SC.t0,shk=SC.shake>now?[(Math.random()*6-3)|0,(Math.random()*4-2)|0]:[0,0];
     const cx=RM?0:Math.round(Math.sin(now/2300)*8)+shk[0],cy=RM?0:Math.round(Math.sin(now/3100)*3)+shk[1];
-    c.drawImage(G2.sky,-24-Math.round(cx*.15),0);c.drawImage(G2.far,-24-Math.round(cx*.35)-(G2.sum?0:Math.round((now/400)%0)),Math.round(-cy*.3));c.drawImage(G2.near,-24-Math.round(cx*.6),70-Math.round(cy*.6));c.drawImage(G2.gr,0,104-cy);
+    c.drawImage(G2.sky,-24-Math.round(cx*.15),0);c.drawImage(G2.far,-24-Math.round(cx*.35)-(G2.sum?0:Math.round((now/400)%0)),HZ-104-Math.round(cy*.3));c.drawImage(G2.near,-24-Math.round(cx*.6),HZ-34-Math.round(cy*.6));c.drawImage(G2.gr,0,HZ-cy);
     const intro=RM?1:Math.min(1,t/750),ease=1-Math.pow(1-intro,3),fo=Math.round((1-ease)*-280),mo=Math.round((1-ease)*280);
     const[fx2,fy2]=BASE.foe,[mx,my]=BASE.me;
     c.drawImage(G2.pf,fx2-54-cx+fo,fy2-15-cy);c.drawImage(G2.pm,mx-70-cx+mo,my-19-cy);
@@ -996,6 +998,8 @@ MAKE.critters=()=>{
     const zone=(ZONES.find(z2=>py>=z2.y)||ZONES[0]).z;B={foe:foes,fi:0,tr,me:Math.max(0,st.party.findIndex(c=>c.hp>0)),re};
     A.music(tr&&(tr.k==='ch'||tr.k==='rv')?'boss':'battle');
     root.innerHTML=`<div class="cqb z-${zone} ${RM?'':'cqin'}"><canvas class="cqsc" width="${BW}" height="${BH}"></canvas><div class="cqhb foe" id="fhb"></div><div class="cqhb me" id="mhb"></div></div><div class="cqlog" id="cql"></div><div class="cqmenu" id="cqm"></div>`;
+    {const bx=root.querySelector('.cqb'),r=bx.getBoundingClientRect(),av=innerHeight-r.top-212;BH=Math.max(224,Math.min(440,Math.round(BW*av/r.width/2)*2));HZ=104+Math.round((BH-224)*.45);
+      BASE.foe[1]=98+HZ-104;BASE.me[1]=BH-26;const cv3=bx.querySelector('canvas');cv3.height=BH;bx.style.aspectRatio=BW+'/'+BH}
     scene(zone);setMon('foe',foe());$('#fhb').innerHTML=hbHTML(foe(),false);$('#mhb').innerHTML=hbHTML(me(),true);
     (async()=>{await wait(RM?50:950);await say(tr?`${tr.n} wants to battle!`:`A wild ${nm(foes[0])} appeared!`);if(tr)await say(`${tr.n} sent out ${nm(foes[0])}!`);await say(`Go, ${nm(me())}!`,200);await setMon('me',me(),true);menu()})()}
   const foe=()=>B.foe[B.fi],me=()=>st.party[B.me];
@@ -1039,10 +1043,10 @@ MAKE.critters=()=>{
       if(act0.k==='snare'){st.items.snare--;if(await snare())return caught()}
       if(await attack(f,me(),fm,false))return meDown()}
     const r=await endTurn();if(r==='foe')return foeDown();if(r==='me')return meDown();menu()}
-  async function snare(){const f=foe();A.sfx('throw');await say('You threw a Snare!',200);if(!SC)return false;const O=SC.orb={x:96,y:150,r:0};
-    await tween(560,q=>{O.x=96+(184-96)*q;O.y=150+(64-150)*q-Math.sin(Math.PI*q)*64;O.r=q*12.57});O.x=184;O.y=64;O.r=0;
+  async function snare(){const f=foe();A.sfx('throw');await say('You threw a Snare!',200);if(!SC)return false;const fy=BASE.foe[1],my=BASE.me[1]-48,O=SC.orb={x:96,y:my,r:0};
+    await tween(560,q=>{O.x=96+(184-96)*q;O.y=my+(fy-34-my)*q-Math.sin(Math.PI*q)*64;O.r=q*12.57});O.x=184;O.y=fy-34;O.r=0;
     burst('normal','foe');SC.flash=performance.now()+120;await act('foe','cap',420);
-    await tween(320,q=>{O.y=64+(92-64)*q*q});O.y=92;A.sfx('bump');await tween(180,q=>{O.y=92-Math.sin(Math.PI*q)*5});await wait(250);
+    await tween(320,q=>{O.y=fy-34+28*q*q});O.y=fy-6;A.sfx('bump');await tween(180,q=>{O.y=fy-6-Math.sin(Math.PI*q)*5});await wait(250);
     const s=stats(f),p=Math.min(.95,.22+(1-f.hp/s.hp)*.62+(f.lv<me().lv?.08:0)+(f.st?.1:0));let ok=true;
     for(let k=0;k<3;k++){if(Math.random()>Math.pow(p,1/3)){ok=false;break}A.sfx('wob');await tween(460,q=>{O.r=Math.sin(q*Math.PI*2)*.45});O.r=0;await wait(220)}
     if(ok){O.ok=1;burst('star','foe');A.music(null);A.sfx('caught');buzz([30,40,60]);await say(`Gotcha! ${nm(f)} was caught!`,1300);return true}
