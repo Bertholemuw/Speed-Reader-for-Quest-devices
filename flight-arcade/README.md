@@ -2,7 +2,7 @@
 
 Twenty-one offline games in one page.
 
-- Adventure: Critter Quest, an original creature-collecting game. Explore islands, battle and catch 17 critters in turn-based fights, beat three trainers and the Sky Champion. Progress saves automatically.
+- Adventure: Critter Quest, an original creature-collecting game. A town, villagers, signs and a rival on the Cloud Isles; 17 critters to catch, evolve and record in the Dex; type effects and status conditions in turn-based battles; trainers who spot you; a Critter Center with healing, a shop and storage; three badges and a Sky Champion. Chiptune music and sound effects are synthesised in the page, with a mute button. Progress saves automatically.
 - Solo: Sudoku, Solitaire (Draw 1 or Draw 3), Reversi, Word Search, Block Puzzle, Pixel Logic, Color Flood, Merge, Mines, Four in a Row, Pairs, Slide Puzzle, Snake, Sky Run and Brick Breaker.
 - Two players, pass and play: Chess, Checkers, Dots and Boxes, Tic-Tac-Toe (classic and ultimate) and Mancala. Four in a Row and Reversi also have a 2-player mode.
 - Motion: tiles slide, cards fly, chess and checkers pieces glide, wins get confetti and a buzz. All animation turns off when the device asks for reduced motion.
