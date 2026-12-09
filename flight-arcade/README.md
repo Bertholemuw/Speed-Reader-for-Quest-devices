@@ -1,6 +1,6 @@
 # Flight Arcade
 
-Five offline games in one page: Sudoku, Merge, Mines, Snake and Brick Breaker.
+Ten offline games in one page: Sudoku, Solitaire, Merge, Mines, Four in a Row, Pairs, Slide Puzzle, Snake, Sky Run and Brick Breaker.
 
 - `index.html`: the whole game, no dependencies. Open it in any browser.
 - `FlightArcade.apk`: Android app (Android 7+). Sideload it: tap the file, allow installs from that source, then install.
