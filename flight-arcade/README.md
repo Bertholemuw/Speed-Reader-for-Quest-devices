@@ -1,6 +1,9 @@
 # Flight Arcade
 
-Fifteen offline games in one page: Sudoku, Solitaire, Reversi, Word Search, Block Puzzle, Pixel Logic, Color Flood, Merge, Mines, Four in a Row, Pairs, Slide Puzzle, Snake, Sky Run and Brick Breaker.
+Twenty offline games in one page.
+
+- Solo: Sudoku, Solitaire, Reversi, Word Search, Block Puzzle, Pixel Logic, Color Flood, Merge, Mines, Four in a Row, Pairs, Slide Puzzle, Snake, Sky Run and Brick Breaker.
+- Two players, pass and play: Chess, Checkers, Dots and Boxes, Tic-Tac-Toe (classic and ultimate) and Mancala. Four in a Row and Reversi also have a 2-player mode.
 
 - `index.html`: the whole game, no dependencies. Open it in any browser.
 - `FlightArcade.apk`: Android app (Android 7+). Sideload it: tap the file, allow installs from that source, then install.
