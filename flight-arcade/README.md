@@ -1,6 +1,11 @@
 # Flight Arcade
 
-Twenty-five offline games in one page, with a 2025-style look: aurora backgrounds, frosted-glass cards and smooth motion.
+Twenty-six offline games in one page, styled like a neon arcade.
+
+- Arcade rewards: every game pays pretend tokens (they can't be bought and are never real money). Wins spin a bonus multiplier reel (up to ×10), losses still get a consolation prize, and big payouts burst into a BIG WIN / MEGA WIN / JACKPOT celebration with a coin shower. A Lucky Spin prize wheel gives a free spin every 15 minutes; treasure chests come from rank-ups, the wheel and the shop; a daily streak calendar pays more each day; and a different Happy Hour game pays double tokens every hour.
+- Sky Slots: a five-reel, ten-line slot machine played with tokens, with wilds, bonus coins that trigger free spins at double pay, a progressive jackpot for five wilds, autoplay and turbo. It pays back about 96% of tokens on average.
+- Prize Shop: spend tokens on six colour themes (Neon Arcade, Sunset Strip, Deep Ocean, Retro CRT, Gold Rush, Candy Pop), extra spins and chests.
+- Sound effects are synthesised in the page, with a mute button in Sky Slots.
 
 - Flight Log: every game earns XP. Climb 18 ranks (from Seatbelt Fumbler to Orbital Overachiever), unlock 28 achievements, and fly a 16-hour round-the-world route where every 30 minutes of play reveals a fun fact about the place below. Wins and losses get a cheeky one-liner.
 - Learning: Brainy Skies (trivia with Captain Quiz, 250 questions in 10 topics, each with an explanation; Classic, Lightning and Survival modes), Word Hunch (guess the five-letter word, with a daily word), Math Dash (60-second mental-maths sprint and a daily maths trick) and Flag Quest (flags and capitals of 66 countries, with a passport to fill).
