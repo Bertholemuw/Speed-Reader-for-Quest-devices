@@ -1813,7 +1813,7 @@ MAKE.critters=()=>{
 '#..h..L...pp...H..h..#',
 '#....s....pppp.....s.#',
 '#..pppppppppppppppp..#',
-'#ff..f..........f..ff#',
+'#ff..f,,,,,,,,,,f..ff#',
 '#bbbbbbbbbbbbbbbbbbbb#',
 '~~~~~~~~~~~~~~~~~~~~~~',
 '~~~~~~~~~~~~~~~~~~~~~~'];
@@ -1825,7 +1825,7 @@ MAKE.critters=()=>{
   const START=['emberpup','driplet','sproutle'],CTR={emberpup:'driplet',driplet:'sproutle',sproutle:'emberpup'};
   const NPC=[
     {id:'v1',k:'v',x:8,y:28,f:'down',n:'Gran Pia',c:'#8a4fff',say:['Gran Pia: Tired critters are easier to catch.','Gran Pia: Lower its HP first, then throw a Snare!']},
-    {id:'v2',k:'v',x:13,y:29,f:'down',n:'Kid Tomo',c:'#ff8a00',say:['Tomo: Fire beats leaf, leaf beats water, water beats fire!','Tomo: And storm critters zap water ones.']},
+    {id:'v2',k:'v',x:13,y:29,f:'down',n:'Kid Tomo',c:'#ff8a00',say:['Tomo: Need practice? This beach grass is full of easy critters.','Tomo: Fire beats leaf, leaf beats water, water beats fire!','Tomo: And storm critters zap water ones.']},
     {id:'v3',k:'v',x:4,y:13,f:'right',n:'Ranger Lu',c:'#2f9e5a',say:['Ranger Lu: Strong moves can burn, soak, seed or zap.','Ranger Lu: A zapped critter sometimes can\'t move at all!']},
     {id:'v4',k:'v',x:16,y:4,f:'left',n:'Old Pilot Gus',c:'#5a6a8a',say:['Gus: The Champion only battles flyers with three badges.','Gus: Bring critters of different types. Trust me.']},
     {id:'rv1',k:'rv',x:14,y:23,f:'left',r:5,n:'Milo',c:'#14a3a3',lv:5,pre:['Milo: Wait up! Aunt Nadia gave me a critter too.','Milo: Let\'s see whose is better!'],post:'Milo: Huh?! Beginner\'s luck… I\'ll train harder!',coin:40},
@@ -1853,7 +1853,8 @@ MAKE.critters=()=>{
   app.innerHTML=`<div class="cq" id="cq"></div>`;const root=$('#cq');
   root.addEventListener('pointerdown',()=>A.resume());
   const vis=n=>n.k==='rv'?(n.id==='rv1'?st&&st.party&&!st.beaten.includes('rv1'):st.beaten.includes('t3')&&!st.beaten.includes('rv2')):true;
-  const teamOf=n=>n.k==='rv'?(n.id==='rv1'?[[CTR[st.starter],4]]:[['cloudlet',12],['cindermole',12],[SP[CTR[st.starter]].ev[0],14]]):n.team;
+  const teamOf0=n=>n.k==='rv'?(n.id==='rv1'?[[CTR[st.starter],4]]:[['cloudlet',12],['cindermole',12],[SP[CTR[st.starter]].ev[0],14]]):n.team;
+  const teamOf=n=>{const d=Math.min(2,(st.loss||{})[n.id]||0);return teamOf0(n).map(([sp,l])=>[sp,Math.max(2,l-d)])};
 
   /* ---- title ---- */
   function title(){mode='title';A.music('town');const has=st&&st.party&&st.party.length;
@@ -1884,7 +1885,8 @@ MAKE.critters=()=>{
     $('#abtn').onclick=()=>{if(adv)adv();else if(mode==='map')interact()};
     $('#tmb').onclick=()=>{if(mode==='map')team(false)};$('#dxb').onclick=()=>{if(mode==='map')dex()};$('#bgb').onclick=()=>{if(mode==='map')bag()};
     $('#snd').onclick=e=>{e.target.textContent=A.toggle()?'♪':'♪̸'};
-    cancelAnimationFrame(raf);(function fr(){if(mode!=='battle'&&mode!=='off'&&cv.isConnected)render();raf=requestAnimationFrame(fr)})()}
+    cancelAnimationFrame(raf);(function fr(){if(mode!=='battle'&&mode!=='off'&&cv.isConnected)render();raf=requestAnimationFrame(fr)})();
+    later(()=>{if(mode==='map'&&st&&st.party&&st.party.length){const tr=NPC.find(sees);if(tr)engage(tr,false)}},700)}
   function hud(){const c=$('#cn');if(c)c.innerHTML=`<i></i>${st.coins}<small>${'★'.repeat(badges())}${'☆'.repeat(3-badges())}</small>`}
   function toast(t,ms=2400){const el=$('#tst');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),ms)}
   function talk(name,lines){return new Promise(async res=>{const pm=mode;mode='talk';const d=$('#dlg');if(!d){res();return}d.classList.add('on');
@@ -2202,9 +2204,9 @@ MAKE.critters=()=>{
     leave()}
   async function meDown(){A.sfx('faint');await act('me','faint',600);await say(`${nm(me())} fainted!`,800);
     if(st.party.some(c=>c.hp>0)){const i=await team(true,true);B.me=i;await say(`Go, ${nm(me())}!`,200);await showMe();return menu()}
-    A.music(null);await say('You have no critters left to fight… You hurry back to the Critter Center.',1600);const lost=Math.min(st.coins,Math.floor(st.coins/4));st.coins-=lost;[px,py]=st.home;st.party.forEach(c=>{c.hp=stats(c).hp;c.st=null});leave(lost||-1)}
+    A.music(null);if(B.tr){st.loss=st.loss||{};st.loss[B.tr.id]=(st.loss[B.tr.id]||0)+1}const lt=B.tr;await say('You have no critters left to fight… You hurry back to the Critter Center.',1600);const lost=Math.min(st.coins,Math.floor(st.coins/4));st.coins-=lost;[px,py]=st.home;st.party.forEach(c=>{c.hp=stats(c).hp;c.st=null});leave(lost||-1)}
   function leave(lost){if(B&&B.tr){const n=B.tr;n.x=n.hx;n.y=n.hy;n.mt=0}st.party.forEach(c=>c.st=null);B=null;SC=null;cancelAnimationFrame(braf);braf=0;save();world();root.querySelector('.cqw').classList.add('fade');
-    if(lost)toast(lost>0?`Your critters were healed. You dropped ${lost} coins on the way.`:'Your critters were healed. Train in the grass before the next battle!',3200);else hud()}
+    if(lost)toast(lost>0?`Your critters were healed. You dropped ${lost} coins on the way. Train in the tall grass, then try again!`:'Your critters were healed. Train in the tall grass before the next battle!',3600);else hud()}
 
   if(st&&st.party&&st.party.length&&st.flags&&st.flags.champ===undefined)st.flags.champ=0;
   root.innerHTML='<div class="cqload">Loading…</div>';Promise.race([CQP.prep(IDS,svg),new Promise(r=>setTimeout(r,2500))]).then(()=>{CQP.build();if(mode==='title')title()});
