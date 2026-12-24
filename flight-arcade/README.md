@@ -1,11 +1,12 @@
 # Flight Arcade
 
-Twenty-six offline games in one page, styled like a neon arcade.
+Twenty-five offline games in one page, styled like a neon arcade.
 
-- Arcade rewards: every game pays pretend tokens (they can't be bought and are never real money). Wins spin a bonus multiplier reel (up to ×10), losses still get a consolation prize, and big payouts burst into a BIG WIN / MEGA WIN / JACKPOT celebration with a coin shower. A Lucky Spin prize wheel gives a free spin every 15 minutes; treasure chests come from rank-ups, the wheel and the shop; a daily streak calendar pays more each day; and a different Happy Hour game pays double tokens every hour.
-- Sky Slots: a five-reel, ten-line slot machine played with tokens, with wilds, bonus coins that trigger free spins at double pay, a progressive jackpot for five wilds, autoplay and turbo. It pays back about 96% of tokens on average.
-- Prize Shop: spend tokens on six colour themes (Neon Arcade, Sunset Strip, Deep Ocean, Retro CRT, Gold Rush, Candy Pop), extra spins and chests.
-- Sound effects are synthesised in the page, with a mute button in Sky Slots.
+- Rewards you earn by playing: every game pays tokens (they can't be bought and are never real money), and nothing is left to chance. Wins in a row build a win-streak combo that pays 20, 40, 60, 80, then 100 tokens a win, with celebrations at 5, 10 and 25 in a row; a loss resets it and still pays 5 tokens.
+- Three daily quests, such as "Win 2 games" or "Play 2 learning games", each with a progress bar, 100 tokens each and a 250-token bonus for finishing all three. New quests every day.
+- A 7-day login streak (50 to 500 tokens), 150 tokens for every rank-up, 50 for every achievement, and a bonus-hour game that pays double tokens, changing every hour.
+- Prize Shop: spend tokens on six colour themes (Neon Arcade, Sunset Strip, Deep Ocean, Retro CRT, Gold Rush, Candy Pop).
+- Sound effects are synthesised in the page.
 
 - Flight Log: every game earns XP. Climb 18 ranks (from Seatbelt Fumbler to Orbital Overachiever), unlock 28 achievements, and fly a 16-hour round-the-world route where every 30 minutes of play reveals a fun fact about the place below. Wins and losses get a cheeky one-liner.
 - Learning: Brainy Skies (trivia with Captain Quiz, 250 questions in 10 topics, each with an explanation; Classic, Lightning and Survival modes), Word Hunch (guess the five-letter word, with a daily word), Math Dash (60-second mental-maths sprint and a daily maths trick) and Flag Quest (flags and capitals of 66 countries, with a passport to fill).

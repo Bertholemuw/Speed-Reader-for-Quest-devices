@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Flight Arcade</title>
-<meta name="claude:search" content="An offline neon-arcade game collection with twenty-six games, pretend-token rewards (a win-bonus multiplier reel, big-win celebrations, a Lucky Spin prize wheel, treasure chests, a daily streak, a Happy Hour double-token game and a Prize Shop of colour themes), Sky Slots, a five-reel token slot machine with free spins and a jackpot, and a Flight Log that awards XP, funny ranks and achievements, and reveals a fun fact at each stop of a 16-hour round-the-world route. Learning games: Brainy Skies trivia with 250 explained questions, Word Hunch five-letter word guessing, Math Dash mental-maths sprints and Flag Quest flags and capitals. Critter Quest, a pixel-art creature-collecting island adventure with HD-2D day-and-night lighting, weather and nature facts with a story, chiptune music, trainers, a rival, a shop and turn-based battles; two-player pass-and-play Chess, Checkers, Dots and Boxes, Tic-Tac-Toe and Mancala; plus Sudoku, Solitaire with Draw 1 or Draw 3, Reversi, Word Search, a block puzzle, picture-logic grids, Color Flood, a tile merge puzzle, Mines, Four in a Row, Pairs, a slide puzzle, Snake, a plane dodging game and a brick breaker. Animated tiles, cards and pieces, confetti on wins. Tap a game card to play.">
+<meta name="claude:search" content="An offline neon-arcade game collection with twenty-five games, earned-token rewards (win-streak combos, three daily quests, a daily login streak, rank-up and achievement bonuses, a bonus-hour double-token game and a Prize Shop of colour themes) and a Flight Log that awards XP, funny ranks and achievements, and reveals a fun fact at each stop of a 16-hour round-the-world route. Learning games: Brainy Skies trivia with 250 explained questions, Word Hunch five-letter word guessing, Math Dash mental-maths sprints and Flag Quest flags and capitals. Critter Quest, a pixel-art creature-collecting island adventure with HD-2D day-and-night lighting, weather and nature facts with a story, chiptune music, trainers, a rival, a shop and turn-based battles; two-player pass-and-play Chess, Checkers, Dots and Boxes, Tic-Tac-Toe and Mancala; plus Sudoku, Solitaire with Draw 1 or Draw 3, Reversi, Word Search, a block puzzle, picture-logic grids, Color Flood, a tile merge puzzle, Mines, Four in a Row, Pairs, a slide puzzle, Snake, a plane dodging game and a brick breaker. Animated tiles, cards and pieces, confetti on wins. Tap a game card to play.">
 <style>
 /* VOICE: playful, calm, made for a long flight
    IDEA: an in-flight seat-back screen arcade menu
@@ -513,21 +513,13 @@ button.pri{background:var(--grad);color:#fff;font-weight:850;text-transform:uppe
 .mini{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;text-align:left;min-height:0;border-radius:18px;background:var(--glass)}
 .mini .lv{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-weight:950;font-size:20px;font-style:italic;color:#fff;background:var(--grad);box-shadow:0 0 16px -2px var(--pink)}.mini>div{flex:1}.mini b{font-size:15px}.mini .xpb{margin-top:6px;height:8px}
 .mini small{display:block;font-size:12px;color:var(--mute)}
-.feat{position:relative;display:block;width:100%;padding:16px;margin:0 0 14px;border-radius:24px;text-align:left;min-height:0;overflow:hidden;background:linear-gradient(160deg,#3a0c5c,#120530);box-shadow:0 0 0 2px #ffc83d,0 0 32px -6px #ffc83d}
-.feat::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 0 20deg,#ffc83d22 20deg 30deg,transparent 30deg 60deg);animation:spin 12s linear infinite}
-@keyframes spin{to{transform:rotate(1turn)}}
-.feat>*{position:relative}
-.feat .fr{display:flex;gap:6px;margin:10px 0}.feat .fr i{flex:1;aspect-ratio:1;border-radius:12px;background:linear-gradient(180deg,#fff,#d9d4ee);display:grid;place-items:center;box-shadow:inset 0 -3px 0 #0003}
-.feat .fr svg{width:80%}.feat .fr i:nth-child(odd){animation:fbob 1.6s ease-in-out infinite}.feat .fr i:nth-child(even){animation:fbob 1.6s .4s ease-in-out infinite}@keyframes fbob{50%{transform:translateY(-4px)}}
-.feat b{font-size:24px;font-style:italic;font-weight:950;text-transform:uppercase;color:#fff;text-shadow:0 0 12px var(--pink)}.feat small{display:block;color:#ffe08a;font-weight:800;font-size:13px}
-.feat .jk{float:right;text-align:right;font-size:11px;letter-spacing:.12em;color:#ffe08a;font-weight:800}.feat .jk span{display:block;font-size:20px;letter-spacing:0;color:#fff;text-shadow:0 0 10px #ffc83d;font-variant-numeric:tabular-nums}
 .card{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 30%,#140b35),#0d0628 70%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent),0 0 22px -12px var(--c),0 14px 26px -18px #000}
 .card b{font-style:italic;text-transform:uppercase;font-weight:900;letter-spacing:-.01em;font-size:17px;text-shadow:0 0 12px color-mix(in srgb,var(--c) 70%,transparent)}
 .card .ic{background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 45%,#1b1147),#0d0628);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent),0 0 18px -4px var(--c)}
 .card:active{box-shadow:inset 0 0 0 2px var(--c),0 0 30px -4px var(--c)}
 .card .tag.hot2{background:linear-gradient(135deg,#ff7a2e,#ff2b4f);box-shadow:0 0 12px #ff5a2e;animation:rdy .7s ease-in-out infinite alternate}
 .card.ishot{box-shadow:inset 0 0 0 2px #ff7a2e,0 0 28px -6px #ff7a2e}
-/* win-bonus reel in dialogs */
+/* win streak in dialogs */
 .mreel{margin:2px auto 16px;width:190px;text-align:center}.mreel small{display:block;font-size:11px;letter-spacing:.2em;font-weight:850;color:var(--teal)}
 .mwin{position:relative;height:56px;margin:4px 0;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#000,#1a0d40 30%,#1a0d40 70%,#000);box-shadow:inset 0 0 0 2px var(--gold),0 0 18px -4px var(--gold)}
 .mwin::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000c,transparent 35%,transparent 65%,#000c);pointer-events:none}
@@ -546,22 +538,12 @@ button.pri{background:var(--grad);color:#fff;font-weight:850;text-transform:uppe
 .bwn .coin{width:54px;height:54px;animation:cspin 1.2s linear infinite}
 .bw small{display:block;margin-top:18px;color:#fff9;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
 canvas.coinrain{position:fixed;inset:0;width:100%;height:100%;z-index:51;pointer-events:none;background:none;box-shadow:none;border-radius:0}
-/* lucky wheel + chest + daily overlays */
+/* daily overlay */
 .ov{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:16px;background:radial-gradient(circle,#1d0b4ae6,#03010bf2 75%);animation:fade .25s}
 .ov>div{width:min(100%,360px);text-align:center}
 .ov h3{margin:0 0 4px;font-size:30px;font-weight:950;font-style:italic;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px var(--pink))}
 .ov p{margin:0 0 14px;color:var(--mute)}
 .ov .x{margin-top:10px;background:transparent;box-shadow:none;color:var(--mute)}
-.whl{position:relative;width:min(86vw,330px);aspect-ratio:1;margin:8px auto 18px}
-.whl svg.w{width:100%;height:100%;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--pink) 60%,transparent))}
-.whl .ptr{position:absolute;left:50%;top:-10px;width:34px;margin-left:-17px;z-index:2;transform-origin:50% 30%;filter:drop-shadow(0 3px 4px #000a)}.whl .ptr.flap{animation:flap .12s}
-@keyframes flap{50%{transform:rotate(-18deg)}}
-.whl .hubc{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc83d 50%,#b36200);box-shadow:0 0 0 4px #000,0 0 18px #ffc83d;display:grid;place-items:center;font-weight:950;font-size:13px;color:#5a2a00}
-.wres{min-height:34px;font-size:22px;font-weight:950;color:#ffe08a;text-shadow:0 0 12px #ffc83d;margin-bottom:8px}
-.chestw{width:200px;margin:10px auto 6px;cursor:pointer}.chestw svg{width:100%;overflow:visible}
-.chestw.sh{animation:wob .35s}.chestw .glow{opacity:0;transition:opacity .2s}.chestw.c1 .glow{opacity:.35}.chestw.c2 .glow{opacity:.75}
-.chestw.open .lid{transform:translateY(-60px) rotate(-30deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.chestw.open .glow{opacity:1}
-.chestw .lid{transform-box:fill-box;transform-origin:0% 100%}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0 16px}
 .days div{padding:8px 0 6px;border-radius:12px;background:#ffffff10;font-size:10px;font-weight:800;color:var(--mute);box-shadow:inset 0 0 0 1px #ffffff18}
 .days div b{display:block;font-size:13px;color:#ffe08a}.days div span{display:block;font-size:18px}
@@ -572,35 +554,14 @@ canvas.coinrain{position:fixed;inset:0;width:100%;height:100%;z-index:51;pointer
 .shopb .sw{height:58px;border-radius:12px;box-shadow:inset 0 0 0 1px #fff3}
 .shopb b{font-size:15px;font-style:italic;text-transform:uppercase}.shopb small{font-weight:800;color:#ffe08a}.shopb small.own{color:var(--teal)}
 .shopb button.cur{box-shadow:inset 0 0 0 2px var(--teal),0 0 18px -4px var(--teal)}
-/* sky slots */
-.sl3{position:relative;padding:12px 10px 14px;border-radius:28px;background:linear-gradient(180deg,#3b1170,#16063a 40%,#0b021f);box-shadow:0 0 0 3px #000,0 0 0 6px #ffc83d,0 0 40px -6px #ffc83d,inset 0 2px 0 #ffffff30;overflow:hidden}
-.sl3.fs{background:linear-gradient(180deg,#7a3c00,#3a1400 40%,#1a0800);box-shadow:0 0 0 3px #000,0 0 0 6px #ff2bd6,0 0 50px -4px #ff2bd6}
-.sltop{position:relative;text-align:center;margin:0 0 8px}
-.sltop h2{margin:0;font-size:30px;font-style:italic;font-weight:950;text-transform:uppercase;letter-spacing:-.02em;color:#fff;text-shadow:0 0 8px #fff,0 0 20px var(--pink),0 3px 0 #6a1a9a}
-.jack{display:inline-flex;gap:8px;align-items:baseline;padding:3px 14px;border-radius:999px;background:#000b;box-shadow:inset 0 0 0 1.5px #ffc83d;font-size:10px;font-weight:850;letter-spacing:.16em;color:#ffe08a}
-.jack b{font-size:18px;letter-spacing:0;color:#fff;text-shadow:0 0 10px #ffc83d;font-variant-numeric:tabular-nums}
-.reels{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:6px;border-radius:18px;background:#000;box-shadow:inset 0 0 0 2px #ffffff22}
-.reel{position:relative;height:calc(var(--h)*3);overflow:hidden;border-radius:10px;background:linear-gradient(180deg,#cfc8e8,#fff 30%,#fff 70%,#cfc8e8)}
-.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0007,transparent 22%,transparent 78%,#0007);pointer-events:none}
-.strip{position:absolute;left:0;right:0;top:0;will-change:transform}.strip.blur{filter:blur(2.4px) saturate(1.3)}
-.cell{height:var(--h);display:grid;place-items:center}.cell svg{width:86%;height:86%;filter:drop-shadow(0 2px 2px #0005)}
-.cell.hit{position:relative;z-index:1;animation:hit .45s ease-in-out infinite alternate}.cell.hit svg{filter:drop-shadow(0 0 6px #ffc83d) drop-shadow(0 0 2px #fff)}
-@keyframes hit{to{transform:scale(1.14)}}
-.reel.tease{box-shadow:0 0 0 3px #ff2bd6,0 0 20px #ff2bd6;animation:rdy .2s infinite alternate}
-.reels svg.lines{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none;z-index:2;overflow:visible}
-.reels svg.lines polyline{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 4px currentColor);stroke-dasharray:600;stroke-dashoffset:600;animation:wline .5s ease-out forwards}
-.slbar{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px;margin:10px 0 4px}
-.slbar div{padding:6px 4px;border-radius:12px;background:#000a;text-align:center;font-size:10px;font-weight:850;letter-spacing:.12em;color:var(--mute);box-shadow:inset 0 0 0 1px #ffffff1a}
-.slbar b{display:block;font-size:18px;color:#fff;letter-spacing:0;font-variant-numeric:tabular-nums}.slbar .wn b{color:#ffe08a;text-shadow:0 0 10px #ffc83d}
-.slbar .bt{display:flex;align-items:center;justify-content:space-between;padding:4px}.slbar .bt button{min-height:34px;width:34px;padding:0;border-radius:10px;font-size:18px}
-.slmsg{min-height:22px;text-align:center;font-size:13px;font-weight:800;color:#ffe08a;margin:4px 0 0}
-.slctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
-.slctl .sm{min-height:46px;width:70px;border-radius:14px;font-size:12px;font-weight:850;letter-spacing:.06em}
-.spinb{width:96px;height:96px;border-radius:50%;min-height:0;padding:0;font-size:18px;font-weight:950;font-style:italic;color:#fff;letter-spacing:.04em;background:radial-gradient(circle at 50% 30%,#ff7ae5,#ff2bd6 45%,#8a0f7a);box-shadow:0 0 0 4px #000,0 0 0 7px #ffc83d,0 0 30px #ff2bd6,inset 0 -6px 0 #0004,inset 0 4px 0 #fff5;text-shadow:0 2px 0 #0006;animation:rdy 1.1s ease-in-out infinite alternate}
-.spinb:disabled{opacity:1;filter:saturate(.4) brightness(.8);animation:none}
-.slctl .sm.on{background:var(--grad)}
-.fsban{position:absolute;left:0;right:0;top:44%;z-index:5;text-align:center;font-size:40px;font-weight:950;font-style:italic;text-transform:uppercase;color:#fff;text-shadow:0 0 10px #fff,0 0 30px #ff2bd6;animation:bwin .6s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
-.ptab{display:grid;gap:4px;margin:4px 0 14px;text-align:left}.ptab div{display:flex;align-items:center;gap:8px;font-size:13px}.ptab svg{width:30px;height:30px;flex:none}.ptab span{flex:1;color:var(--mute)}.ptab b{color:#ffe08a;font-size:13px}
+.quests{padding:14px 14px 10px;margin:0 0 14px;border-radius:22px;border:1px solid color-mix(in srgb,var(--teal) 45%,transparent);box-shadow:0 0 22px -8px var(--teal)}
+.quests .qh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}.quests .qh b{font-size:20px;font-style:italic;font-weight:950;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.quests .qh small{opacity:.7;font-size:12px}
+.qrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #ffffff14}.qrow>span{font-size:24px;width:32px;text-align:center}.qrow>div{flex:1;min-width:0}.qrow b{display:block;font-size:15px;margin-bottom:5px}
+.qrow small{text-align:right;font-weight:800;font-size:12px;line-height:1.5;color:#ffe08a}.qrow small .coin{width:13px;height:13px;vertical-align:-2px;margin-right:2px}.qrow.ok b{opacity:.65;text-decoration:line-through}.qrow.ok .xpb i{background:linear-gradient(90deg,#17c46e,#7dffb0)}
+.qall{margin:6px 0 2px;text-align:center;font-size:13px;opacity:.8}.qall .coin{width:14px;height:14px;vertical-align:-2px}
+.mreel.streak .pips{display:flex;justify-content:center;gap:6px;margin:6px 0}.mreel.streak .pips i{font-style:normal;font-size:26px;filter:grayscale(1) brightness(.5);transition:filter .3s,transform .3s}
+.mreel.streak .pips i.on{filter:none;text-shadow:0 0 12px #ff8a00}.mreel.streak .pips i.pop{animation:spop .5s cubic-bezier(.3,1.8,.5,1)}.mreel.streak .sm{display:block;font-size:24px;font-style:italic;font-weight:950;text-transform:uppercase;color:#ffc83d;text-shadow:0 0 14px #ff8a00}
+@keyframes spop{0%{transform:scale(.3)}60%{transform:scale(1.6)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.bulbs,.marq h2,.marq .ins,.bal .coin,.mbtn button.ready,.mbtn .dot,.hot>span:first-child,.feat::before,.feat .fr i,.card .tag.hot2,.bigwin .rays,.bwt,.bwn .coin,.spinb,.cell.hit,.reel.tease,button.pri,.days div.now{animation:none!important}body::after{display:none}}
 
 /* critter quest */
@@ -713,7 +674,7 @@ const confetti=(()=>{let cv,x,ps=[],raf;const C=['#ff5a3c','#2f63ff','#ffd43b','
     cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}})();
 function quake(){if(RM)return;app.classList.remove('quake');void app.offsetWidth;app.classList.add('quake')}
 const LOSS=/^(Out of guesses|Boom|Game over|No moves|No room|Out of moves|Turbulence|Computer wins|Wiped out)/;
-function msg(h,p,btn,fn){const d=document.createElement('div'),ask=/\?$/.test(h),lose=!ask&&LOSS.test(h),win=!ask&&!lose&&/!$/.test(h);if(curId&&(win||lose)){FL.result(curId,win);p+=`</p><p class="quip">${pk(win?WINQ:LOSEQ)}`}d.className='msg';d.innerHTML=`<div><h3>${h}</h3><p>${p}</p><button class="pri">${btn}</button>${ask?'<button class="ghost">Cancel</button>':''}</div>`;document.body.append(d);if(curId&&curId!=='slots'&&(win||lose)){if(win)ARC.bonus(d.querySelector('.pri'));else{ARC.consol(d.querySelector('.pri'));SFX.play('lose')}}
+function msg(h,p,btn,fn){const d=document.createElement('div'),ask=/\?$/.test(h),lose=!ask&&LOSS.test(h),win=!ask&&!lose&&/!$/.test(h);if(curId&&(win||lose)){FL.result(curId,win);p+=`</p><p class="quip">${pk(win?WINQ:LOSEQ)}`}d.className='msg';d.innerHTML=`<div><h3>${h}</h3><p>${p}</p><button class="pri">${btn}</button>${ask?'<button class="ghost">Cancel</button>':''}</div>`;document.body.append(d);if(curId&&(win||lose)){if(win)ARC.bonus(d.querySelector('.pri'));else{ARC.consol(d.querySelector('.pri'));SFX.play('lose')}}
   d.querySelector('.pri').onclick=()=>{d.remove();fn&&fn()};if(ask){d.querySelector('.ghost').onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()}}
   else if(LOSS.test(h)){quake();buzz([70,50,140])}else if(/!$/.test(h)){confetti();buzz([30,40,30,40,90])}}
 function clearMsg(){document.querySelectorAll('.msg').forEach(m=>m.remove())}
@@ -753,11 +714,11 @@ const FL=(()=>{
   const save=()=>S.set('fl',s),rank=(x=s.xp)=>{let i=0;while(i+1<RANKS.length&&x>=RANKS[i+1][0])i++;return i};
   let box;function toast(html,cls=''){if(!box){box=document.createElement('div');box.className='toasts';document.body.append(box)}if(!box.isConnected)document.body.append(box);const t=document.createElement('div');t.className='toast '+cls;t.innerHTML=html;box.append(t);
     setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),400)},cls?4200:1800);while(box.children.length>3)box.firstChild.remove()}
-  function xp(n,why){const r0=rank();s.xp+=n;save();ARC.earn(n);const r1=rank();if(why)toast(`<b>+${n} XP</b> ${why}`);
-    if(r1>r0){ARC.grant('chest');setTimeout(()=>toast('<span class="tbig">🎁</span><div><small>Rank-up prize</small><b>Treasure chest!</b><em>Open it from the arcade menu.</em></div>','ach'),1500);toast(`<span class="tbig">🎉</span><div><small>Rank up!</small><b>${RANKS[r1][1]}</b><em>${RANKS[r1][2]}</em></div>`,'rank');if(typeof confetti==='function')confetti();buzz([30,40,90]);if(r1>=5)ach('rank5');if(r1>=10)ach('rank10')}}
-  function ach(id){if(s.a[id])return;const A=ACH.find(a=>a[0]===id);if(!A)return;s.a[id]=Date.now();save();toast(`<span class="tbig">${A[3]}</span><div><small>Achievement unlocked</small><b>${A[1]}</b><em>${A[2]}</em></div>`,'ach');buzz([20,30,20]);ARC.grant('spin');setTimeout(()=>{xp(50);toast('<b>+1 free spin</b> on the Lucky Spin')},300)}
-  function play(id){if(id==='log')return;s.p[id]=(s.p[id]||0)+1;save();ach('first');const n=Object.keys(s.p).length;if(n>=5)ach('try5');if(typeof GAMES!=='undefined'&&GAMES.filter(g=>!g.hidden).every(g=>s.p[g.id]))ach('tryall');const h=new Date().getHours();if(h<5)ach('owl')}
-  function result(id,won){if(!id||id==='log')return;if(won){s.w[id]=(s.w[id]||0)+1;const tot=Object.values(s.w).reduce((a,b)=>a+b,0);xp(25,'Victory');ach('win1');if(tot>=25)ach('win25');if(tot>=100)ach('win100');if(Object.keys(s.w).length>=10)ach('tour');if(id==='solitaire')ach('sol')}else xp(8,'Good effort');save()}
+  function xp(n,why){const r0=rank();s.xp+=n;save();ARC.earn(n);ARC.ev('xp',0,n);const r1=rank();if(why)toast(`<b>+${n} XP</b> ${why}`);
+    if(r1>r0){setTimeout(()=>ARC.big(150,'RANK UP!',null,RANKS[r1][1]),1800);toast(`<span class="tbig">🎉</span><div><small>Rank up!</small><b>${RANKS[r1][1]}</b><em>${RANKS[r1][2]}</em></div>`,'rank');if(typeof confetti==='function')confetti();buzz([30,40,90]);if(r1>=5)ach('rank5');if(r1>=10)ach('rank10')}}
+  function ach(id){if(s.a[id])return;const A=ACH.find(a=>a[0]===id);if(!A)return;s.a[id]=Date.now();save();toast(`<span class="tbig">${A[3]}</span><div><small>Achievement unlocked</small><b>${A[1]}</b><em>${A[2]}</em></div>`,'ach');buzz([20,30,20]);setTimeout(()=>{xp(50);ARC.add(50)},300)}
+  function play(id){if(id==='log')return;ARC.ev('play',id);s.p[id]=(s.p[id]||0)+1;save();ach('first');const n=Object.keys(s.p).length;if(n>=5)ach('try5');if(typeof GAMES!=='undefined'&&GAMES.filter(g=>!g.hidden).every(g=>s.p[g.id]))ach('tryall');const h=new Date().getHours();if(h<5)ach('owl')}
+  function result(id,won){if(!id||id==='log')return;if(won){ARC.ev('win',id);s.w[id]=(s.w[id]||0)+1;const tot=Object.values(s.w).reduce((a,b)=>a+b,0);xp(25,'Victory');ach('win1');if(tot>=25)ach('win25');if(tot>=100)ach('win100');if(Object.keys(s.w).length>=10)ach('tour');if(id==='solitaire')ach('sol')}else xp(8,'Good effort');save()}
   function check(){const c=S.get('cq_state',null);if(c&&c.flags&&c.flags.champ)ach('champ');if(c&&c.caught&&c.caught.length>=17)ach('dex');if(S.get('merge_best',0)>=2048)ach('merge');if(S.get('snake_best',0)>=30)ach('snake');if(S.get('sky_best',0)>=50)ach('sky')}
   setInterval(()=>{if(document.hidden||!cur)return;s.t+=15;const k=Math.min(ROUTE.length-1,Math.floor(s.t/1800));
     if(k>s.stop){s.stop=k;const R=ROUTE[k];toast(`<span class="tbig">${R[1]}</span><div><small>Now flying over</small><b>${R[0]}</b><em>${R[2]}</em></div>`,'fact');xp(30);if(k>=10)ach('facts10')}
@@ -765,7 +726,7 @@ const FL=(()=>{
   const fmtT=t=>`${t/3600|0}h ${String((t%3600)/60|0).padStart(2,'0')}m`;
   return{get s(){return s},RANKS,ROUTE,ACH,rank,xp,ach,play,result,check,toast,fmtT}})();
 
-/* ---------- ARCADE LAYER: tokens, big wins, lucky wheel, chests, daily streak, sound ---------- */
+/* ---------- ARCADE LAYER: tokens, win streaks, daily quests, daily streak, celebrations, sound ---------- */
 const SFX=(()=>{let ac,on=S.get('arc_snd',1);const ctx=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac};
   addEventListener('pointerdown',()=>{if(on)ctx()},{once:true,capture:true});
   function tone(f,t0,d,type='square',v=.06,f2){const a=ctx();if(!a||!on)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
@@ -777,14 +738,14 @@ const SFX=(()=>{let ac,on=S.get('arc_snd',1);const ctx=()=>{if(!ac){try{ac=new(w
     tease:()=>tone(600,0,.5,'sawtooth',.025,1400)};
   return{play(k){try{P[k]&&P[k]()}catch(e){}},get on(){return on},toggle(){on=on?0:1;S.set('arc_snd',on);return on}}})();
 const COIN='<svg viewBox="0 0 24 24" class="coin" aria-hidden="true"><defs><radialGradient id="cgd" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff8c4"/><stop offset=".45" stop-color="#ffc83d"/><stop offset="1" stop-color="#cf6f00"/></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#cgd)" stroke="#9a5200" stroke-width="1.2"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="#fff5" stroke-width="1.3"/><path d="M12 6.4l1.65 3.55 3.85.4-2.9 2.55.85 3.75L12 14.75l-3.45 1.9.85-3.75-2.9-2.55 3.85-.4z" fill="#fffbe0"/></svg>';
-const ARC=(()=>{let a=Object.assign({c:300,streak:0,last:'',spinAt:0,spins:1,chests:1,skin:'neon',own:['neon'],tot:0,best:0},S.get('arc',{}));
+const ARC=(()=>{let a=Object.assign({c:300,streak:0,last:'',skin:'neon',own:['neon'],tot:0,best:0,ws:0,bws:0,q:null},S.get('arc',{}));delete a.spins;delete a.chests;delete a.spinAt;
   const save=()=>S.set('arc',a);let shown=a.c,lx=innerWidth/2,ly=innerHeight/2;
   addEventListener('pointerdown',e=>{lx=e.clientX;ly=e.clientY},true);
   const skin=k=>{a.skin=k;document.documentElement.dataset.skin=k;save()};document.documentElement.dataset.skin=a.skin;
   const hour=()=>Math.floor(Date.now()/36e5);
-  function hot(){const L=GAMES.filter(g=>!g.hidden&&g.id!=='slots');return L[(hour()*7919)%L.length].id}
+  function hot(){const L=GAMES.filter(g=>!g.hidden&&g.id!=='shop');return L[(hour()*7919)%L.length].id}
   function roll(){const el=document.getElementById('cnum'),el2=document.getElementById('bnum');const from=shown,to=a.c,t0=performance.now(),d=Math.min(1400,250+Math.abs(to-from)*2.5);cancelAnimationFrame(roll.r);
-    const f=()=>{const q=Math.min(1,(performance.now()-t0)/d),v=Math.round(from+(to-from)*(1-Math.pow(1-q,3)));shown=v;const tx=v.toLocaleString();if(el)el.textContent=tx;const b=document.getElementById('bnum');if(b)b.textContent=tx;const s3=document.getElementById('slbal');if(s3)s3.textContent=tx;
+    const f=()=>{const q=Math.min(1,(performance.now()-t0)/d),v=Math.round(from+(to-from)*(1-Math.pow(1-q,3)));shown=v;const tx=v.toLocaleString();if(el)el.textContent=tx;const b=document.getElementById('bnum');if(b)b.textContent=tx;
       if(q<1)roll.r=requestAnimationFrame(f);else{const x=document.getElementById('xpc');if(x){x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump')}}};f()}
   function fly(n,x0=lx,y0=ly){const t=document.querySelector('#xpc .coin');if(!t||RM){roll();if(n>0)SFX.play('coin');return}const r=t.getBoundingClientRect(),k=Math.min(16,2+Math.ceil(n/12)),tx=r.left+r.width/2-12,ty=r.top+r.height/2-12;
     for(let i=0;i<k;i++){const c=document.createElement('i');c.className='flyc';c.innerHTML=COIN;document.body.append(c);const dx=(Math.random()-.5)*130,dy=(Math.random()-.5)*90-50;
@@ -799,126 +760,42 @@ const ARC=(()=>{let a=Object.assign({c:300,streak:0,last:'',spinAt:0,spins:1,che
       :{x:innerWidth/2+(Math.random()-.5)*60,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-10-Math.random()*12,s:14+Math.random()*18,r:Math.random()*6,vr:.1+Math.random()*.3})}
     const t0=performance.now();(function fr(){const t=performance.now()-t0;x.clearRect(0,0,cv.width,cv.height);for(const p of ps){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;const w=Math.abs(Math.cos(p.r))*p.s*d+1;x.drawImage(cimg,p.x*d-w/2,p.y*d-p.s*d/2,w,p.s*d)}
       if(t<3200&&cv.isConnected)requestAnimationFrame(fr);else cv.remove()})()}
-  /* big win */
-  function big(n,label,cb){const tier=label||(n>=1500?'JACKPOT!':n>=600?'MEGA WIN!':n>=200?'BIG WIN!':'NICE WIN!');SFX.play('big');buzz([40,30,40,30,160]);
-    const d=document.createElement('div');d.className='bigwin';d.innerHTML=`<div class="rays"></div><div class="bw"><b class="bwt">${tier}</b><div class="bwn">${COIN}<span>0</span></div><small>Tap to collect</small></div>`;document.body.append(d);rain(n);
-    const sp=d.querySelector('.bwn span'),t0=performance.now(),D=RM?0:Math.min(2600,900+n*1.5);let done=false,cnt=true,lt=0;
+    /* celebration overlay */
+  function big(n,label,cb,sub){SFX.play('big');buzz([40,30,40,30,160]);
+    const d=document.createElement('div');d.className='bigwin';d.innerHTML=`<div class="rays"></div><div class="bw"><b class="bwt">${label}</b>${sub?`<small style="opacity:1;font-size:14px;letter-spacing:.5px;text-transform:none">${sub}</small>`:''}<div class="bwn">${COIN}<span>0</span></div><small>Tap to collect</small></div>`;document.body.append(d);rain(n);
+    const sp=d.querySelector('.bwn span'),t0=performance.now(),D=RM?0:Math.min(2200,800+n*2);let done=false,cnt=true,lt=0;
     const f=now=>{const q=D?Math.min(1,(now-t0)/D):1;sp.textContent=Math.round(n*(1-Math.pow(1-q,2))).toLocaleString();if(now-lt>70&&q<1){lt=now;SFX.play('tick')}if(q<1&&cnt)requestAnimationFrame(f);else{cnt=false;sp.textContent=n.toLocaleString()}};requestAnimationFrame(f);
     const fin=()=>{if(done)return;if(cnt){cnt=false;sp.textContent=n.toLocaleString();return}done=true;d.classList.add('out');setTimeout(()=>d.remove(),350);add(n,innerWidth/2,innerHeight/2);cb&&cb()};
     d.onclick=fin;setTimeout(()=>{cnt=false;fin()},D+3200)}
-  /* win-bonus multiplier reel inside result dialogs */
-  function bonus(before){const M=[1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,3,3,3,5,5,10];const m=M[rnd(M.length)],el=document.createElement('div');el.className='mreel';
-    const items=Array.from({length:28},(_,i)=>i===24?m:M[rnd(M.length)]);el.innerHTML=`<small>WIN BONUS</small><div class="mwin"><div class="mstrip">${items.map(v=>`<div>×${v}</div>`).join('')}</div></div><em></em>`;before.before(el);
-    const st=el.querySelector('.mstrip'),H=56,end=-24*H,D=RM?10:1700;let lastI=0;const t0=performance.now();
-    const f=now=>{const q=Math.min(1,(now-t0)/D),e=1-Math.pow(1-q,4),y=end*e;st.style.transform=`translateY(${y}px)`;const i=Math.floor(-y/H);if(i!==lastI){lastI=i;SFX.play('tick')}
-      if(q<1)requestAnimationFrame(f);else{const n=20*m;el.querySelector('em').innerHTML=`${COIN} +${n} tokens`;const r=el.getBoundingClientRect();if(m>=5){el.classList.add('hi');SFX.play('big');confetti()}else SFX.play('win');add(n,r.left+r.width/2,r.top+30)}};requestAnimationFrame(f)}
-  function consol(before){const el=document.createElement('div');el.className='consol';el.innerHTML=`${COIN} +5 consolation tokens`;before.before(el);const r=before.getBoundingClientRect();setTimeout(()=>add(5,r.left+r.width/2,r.top),300)}
-  /* overlays */
+  /* win streak combo, shown inside result dialogs: every win in a row pays more, up to x5 */
+  const STK=['','Nice!','Double!','Hat trick!','On fire!','Unstoppable!'];
+  function bonus(before){a.ws++;a.bws=Math.max(a.bws,a.ws);const m=Math.min(5,a.ws),n=20*m;save();bump('ws3',a.ws,1);const el=document.createElement('div');el.className='mreel streak';
+    el.innerHTML=`<small>WIN STREAK</small><div class="pips">${[1,2,3,4,5].map(i=>`<i class="${i<m?'on':''}">🔥</i>`).join('')}</div><b class="sm">×${m} ${STK[m]}</b><em></em>`;before.before(el);
+    const pip=el.querySelectorAll('.pips i')[m-1];setTimeout(()=>{pip.classList.add('on','pop');SFX.play(m>=3?'open':'win');if(m>=3)confetti();
+      el.querySelector('em').innerHTML=`${COIN} +${n} tokens${m<5?` · next win pays ${20*(m+1)}`:' · max streak!'}`;const r=el.getBoundingClientRect();add(n,r.left+r.width/2,r.top+30);
+      if(a.ws===5||a.ws===10||a.ws===25)setTimeout(()=>big(a.ws*20,`${a.ws} WINS IN A ROW!`,null,'Streak bonus'),1400)},RM?10:550)}
+  function consol(before){const lost=a.ws;a.ws=0;save();const el=document.createElement('div');el.className='consol';el.innerHTML=`${COIN} +5 tokens for trying${lost>1?` · your ${lost}-win streak ended`:''}`;before.before(el);const r=before.getBoundingClientRect();setTimeout(()=>add(5,r.left+r.width/2,r.top),300)}
   function ov(html){const d=document.createElement('div');d.className='ov';d.innerHTML=`<div>${html}</div>`;document.body.append(d);return d}
-  const SPIN_MS=15*60000;const canFree=()=>Date.now()>=a.spinAt;
-  function spinState(){return a.spins>0?{ready:1,txt:`${a.spins} free`}:canFree()?{ready:1,txt:'Ready!'}:{ready:0,txt:fmt(Math.ceil((a.spinAt-Date.now())/1000))}}
-  const WH=[[50,'#ff2bd6'],[100,'#8a5cff'],[25,'#00c2e0'],[250,'#ff9d00'],[50,'#2f6bff'],['chest','#ff2b4f'],[25,'#17c46e'],[500,'#ff2bd6'],[75,'#8a5cff'],['spin','#00c2e0'],[25,'#ff9d00'],[1000,'#e6b800']],WW=[14,9,16,4,14,5,16,2,10,6,16,1];
-  function wheel(){const N=WH.length,R=100,seg=360/N;let paths='';WH.forEach(([v,c],i)=>{const a0=(i*seg-90-seg/2)*Math.PI/180,a1=((i+1)*seg-90-seg/2)*Math.PI/180;
-      paths+=`<path d="M0 0L${(R*Math.cos(a0)).toFixed(2)} ${(R*Math.sin(a0)).toFixed(2)}A${R} ${R} 0 0 1 ${(R*Math.cos(a1)).toFixed(2)} ${(R*Math.sin(a1)).toFixed(2)}Z" fill="${c}" stroke="#000" stroke-width="1.5"/><g transform="rotate(${i*seg})"><text y="-64" text-anchor="middle" font-size="${typeof v==='number'?(v>=1000?13:16):20}" font-weight="900" fill="#fff" stroke="#0007" stroke-width=".6" style="paint-order:stroke">${v==='chest'?'🎁':v==='spin'?'🔄':v}</text></g>`});
-    let bulbs='';for(let i=0;i<24;i++){const an=i/24*Math.PI*2;bulbs+=`<circle class="${i%2?'b1':'b2'}" cx="${(108*Math.cos(an)).toFixed(1)}" cy="${(108*Math.sin(an)).toFixed(1)}" r="3.4"/>`}
-    const d=ov(`<h3>Lucky Spin</h3><p>${a.spins?`You have ${a.spins} free spin${a.spins>1?'s':''}.`:'Free spin! A new one every 15 minutes.'}</p><div class="whl"><svg class="ptr" viewBox="0 0 34 44"><path d="M17 44L3 12A14 14 0 1 1 31 12Z" fill="#ffc83d" stroke="#000" stroke-width="2"/><circle cx="17" cy="14" r="5" fill="#fff8c4"/></svg>
-      <svg class="w" viewBox="-116 -116 232 232"><style>.b1{fill:#fff6c8}.b2{fill:#ffb300}</style><circle r="114" fill="#1a0a40" stroke="#ffc83d" stroke-width="4"/>${bulbs}<g id="wg">${paths}</g></svg><div class="hubc">SPIN</div></div><div class="wres" id="wres"></div><button class="pri" id="wgo" style="width:100%;min-height:56px;font-size:20px">Spin!</button><button class="x" id="wx">Later</button>`);
-    const wg=d.querySelector('#wg'),ptr=d.querySelector('.ptr');let busy=false;d.querySelector('#wx').onclick=()=>{if(!busy)d.remove()};
-    let rot=0;d.querySelector('#wgo').onclick=()=>{if(busy)return;const s=spinState();if(!s.ready){d.remove();return}busy=true;if(a.spins>0)a.spins--;else a.spinAt=Date.now()+SPIN_MS;save();SFX.play('spin');
-      let r=Math.random()*WW.reduce((p,q)=>p+q),i=0;while((r-=WW[i])>=0)i++;const target=rot+360*7+((360-i*seg)-(rot%360)+360)%360+(Math.random()-.5)*seg*.6,t0=performance.now(),D=RM?50:5200,from=rot;let lastS=Math.floor((from+seg/2)/seg);
-      const f=now=>{const q=Math.min(1,(now-t0)/D),e=1-Math.pow(1-q,4);rot=from+(target-from)*e;wg.setAttribute('transform',`rotate(${rot})`);const sI=Math.floor((rot+seg/2)/seg);if(sI!==lastS){lastS=sI;SFX.play('tick');ptr.classList.remove('flap');void ptr.offsetWidth;ptr.classList.add('flap')}
-        if(q<1)requestAnimationFrame(f);else{busy=false;const v=WH[i][0],w=d.querySelector('#wres');d.querySelector('#wgo').textContent=spinState().ready?'Spin again!':'Collect';
-          if(v==='chest'){a.chests++;save();w.textContent='🎁 Treasure chest!';SFX.play('open');setTimeout(()=>{d.remove();chest()},900)}else if(v==='spin'){a.spins++;save();w.textContent='🔄 Extra spin!';SFX.play('win')}
-          else if(v>=250){w.textContent=`+${v} tokens!`;big(v)}else{w.innerHTML=`${COIN} +${v} tokens`;SFX.play('win');const rr=w.getBoundingClientRect();add(v,rr.left+rr.width/2,rr.top)}
-          if(!spinState().ready)d.querySelector('#wgo').onclick=()=>d.remove();if(typeof hubTick==='function')hubTick()}};requestAnimationFrame(f)}}
-  const CHEST=`<svg viewBox="0 0 200 170"><defs><linearGradient id="chw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c26a2a"/><stop offset="1" stop-color="#6e3210"/></linearGradient><radialGradient id="chg"><stop offset="0" stop-color="#fff8c4"/><stop offset=".4" stop-color="#ffc83d" stop-opacity=".8"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient></defs>
-    <ellipse class="glow" cx="100" cy="80" rx="110" ry="90" fill="url(#chg)"/><rect x="25" y="78" width="150" height="82" rx="10" fill="url(#chw)" stroke="#2a1000" stroke-width="4"/><rect x="25" y="96" width="150" height="10" fill="#ffc83d" stroke="#2a1000" stroke-width="3"/><rect x="88" y="90" width="24" height="34" rx="5" fill="#ffd54f" stroke="#2a1000" stroke-width="3"/><circle cx="100" cy="106" r="4" fill="#2a1000"/>
-    <g class="lid"><path d="M25 80V58a40 30 0 0 1 40-26h70a40 30 0 0 1 40 26v22z" fill="url(#chw)" stroke="#2a1000" stroke-width="4"/><rect x="60" y="32" width="12" height="48" fill="#ffc83d" stroke="#2a1000" stroke-width="3"/><rect x="128" y="32" width="12" height="48" fill="#ffc83d" stroke="#2a1000" stroke-width="3"/></g></svg>`;
-  function chest(){if(!a.chests)return;const d=ov(`<h3>Treasure chest</h3><p>Tap it three times to crack it open!</p><div class="chestw" id="chw">${CHEST}</div><div class="wres" id="cres"></div><button class="x" id="cx">Later</button>`);
-    const w=d.querySelector('#chw');let taps=0,done=false;d.querySelector('#cx').onclick=()=>{if(!taps||done)d.remove()};
-    w.onclick=()=>{if(done)return;taps++;w.classList.remove('sh');void w.offsetWidth;w.classList.add('sh','c'+Math.min(2,taps));SFX.play('chest');buzz(30);
-      if(taps>=3){done=true;a.chests--;save();w.classList.add('open');SFX.play('open');const r=Math.random();const res=d.querySelector('#cres');
-        setTimeout(()=>{if(r<.18){a.spins+=2;save();res.textContent='🔄🔄 Two free spins!';confetti();d.querySelector('#cx').textContent='Nice!'}else{const n=r>.9?800:100+rnd(13)*25;res.innerHTML=`${COIN} ${n} tokens!`;big(n,n>=800?'JACKPOT!':'TREASURE!')}
-          d.querySelector('#cx').textContent=a.chests?'Open another':'Close';d.querySelector('#cx').onclick=()=>{d.remove();if(a.chests)chest();if(typeof hubTick==='function')hubTick()}},500)}}}
-  const DR=[50,75,100,150,200,300,500];
+  /* daily quests: three a day, picked from the date, each tracked by what you actually do */
+  const LEARN=['quiz','hunch','math','flags'];
+  const QP=[['play3','Play 3 different games',3,'🎮'],['win2','Win 2 games',2,'🏆'],['win4','Win 4 games',4,'🏆'],['learn','Play a learning game',1,'🧠'],['learn2','Play 2 learning games',2,'🧠'],
+    ['xp150','Earn 150 XP',150,'⭐'],['xp300','Earn 300 XP',300,'⭐'],['ws3','Win 3 in a row',3,'🔥'],['hot','Play the bonus-hour game',1,'⚡'],['crit','Play Critter Quest',1,'🐾'],['play5','Play 5 different games',5,'🎮']];
+  const QR=100,QALL=250;
+  function quests(){const k=new Date().toDateString();if(!a.q||a.q.d!==k){let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;const L=QP.slice(),pick=[];
+      const seen=new Set();while(pick.length<3){h=(h*1103515245+12345)>>>0;const q=L[h%L.length],fam=q[0].replace(/\d/g,'');if(seen.has(fam))continue;seen.add(fam);pick.push(q[0])}
+      a.q={d:k,ids:pick,p:{},g:[],done:{},all:0};save()}
+    return a.q.ids.map(id=>{const q=QP.find(x=>x[0]===id);return{id,t:q[1],n:q[2],e:q[3],p:Math.min(q[2],a.q.p[id]||0),ok:!!a.q.done[id]}})}
+  function bump(id,v,set){const Q=quests();const q=Q.find(x=>x.id===id);if(!q||q.ok)return;a.q.p[id]=set?Math.max(a.q.p[id]||0,v):(a.q.p[id]||0)+v;
+    if(a.q.p[id]>=q.n){a.q.done[id]=1;save();setTimeout(()=>{SFX.play('open');FL.toast(`<span class="tbig">${q.e}</span><div><small>Quest complete · +${QR} tokens</small><b>${q.t}</b><em>${Q.filter(x=>x.ok).length+1} of 3 done today</em></div>`,'ach');add(QR);
+      if(!a.q.all&&quests().every(x=>x.ok)){a.q.all=1;save();setTimeout(()=>big(QALL,'ALL QUESTS DONE!',null,'New quests tomorrow'),1600)}if(typeof hubTick==='function')hubTick()},900)}else save()}
+  function ev(k,id,n){if(k==='play'){if(!id||id==='log'||id==='shop')return;quests();if(!a.q.g.includes(id)){a.q.g.push(id);save()}bump('play3',a.q.g.length,1);bump('play5',a.q.g.length,1);
+      if(LEARN.includes(id)){bump('learn',1);bump('learn2',1)}if(id===hot())bump('hot',1);if(id==='critters')bump('crit',1)}
+    else if(k==='win'){bump('win2',1);bump('win4',1)}else if(k==='xp'){bump('xp150',n);bump('xp300',n)}}
+const DR=[50,75,100,150,200,300,500];
   function daily(){const k=new Date().toDateString();if(a.last===k)return false;const y=new Date(Date.now()-864e5).toDateString();a.streak=a.last===y?a.streak+1:1;a.last=k;save();const day=(a.streak-1)%7;
-    const d=ov(`<h3>Day ${a.streak} streak!</h3><p>Come back every day for bigger rewards. Day 7 adds a treasure chest.</p><div class="days">${DR.map((v,i)=>`<div class="${i<day?'got':i===day?'now':''}">D${i+1}<span>${i===6?'🎁':i<day?'✅':'🪙'}</span><b>${v}</b></div>`).join('')}</div><button class="pri" id="dg" style="width:100%;min-height:54px">Collect ${DR[day]} tokens</button>`);
-    d.querySelector('#dg').onclick=()=>{d.remove();if(day===6){a.chests++;save()}big(DR[day],'DAILY BONUS!',()=>{if(typeof hubTick==='function')hubTick()})};return true}
-  return{get a(){return a},get c(){return a.c},add,earn,big,rain,bonus,consol,wheel,chest,daily,hot,spinState,skin,save,ov,
-    grant(k){if(k==='spin')a.spins++;else a.chests++;save()}}})();
-/* ---------- SKY SLOTS ---------- */
-const SY=(()=>{const g=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-  const D={cherry:`<defs>${g('sc1','#ff7a8a','#c4002a')}</defs><path d="M30 14c4 10 0 20-8 26M30 14c6 8 12 14 14 26" stroke="#2f8a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M30 14c8-6 16-4 20 0-6 4-14 4-20 0z" fill="#4cc23f"/><circle cx="21" cy="42" r="11" fill="url(#sc1)" stroke="#6a0016" stroke-width="2"/><circle cx="42" cy="43" r="11" fill="url(#sc1)" stroke="#6a0016" stroke-width="2"/><circle cx="17" cy="38" r="3" fill="#fff" opacity=".8"/><circle cx="38" cy="39" r="3" fill="#fff" opacity=".8"/>`,
-    lemon:`<defs>${g('sc2','#fff27a','#f0a800')}</defs><ellipse cx="30" cy="32" rx="22" ry="16" fill="url(#sc2)" stroke="#9a6400" stroke-width="2" transform="rotate(-20 30 32)"/><path d="M9 40l-4 3M51 24l4-3" stroke="#9a6400" stroke-width="3" stroke-linecap="round"/><ellipse cx="23" cy="26" rx="7" ry="3.5" fill="#fff" opacity=".7" transform="rotate(-20 23 26)"/>`,
-    bell:`<defs>${g('sc3','#fff0a0','#e08a00')}</defs><path d="M30 8c-11 0-16 9-16 20v8l-5 7h42l-5-7v-8c0-11-5-20-16-20z" fill="url(#sc3)" stroke="#7a3e00" stroke-width="2.2"/><circle cx="30" cy="48" r="5" fill="#ffc83d" stroke="#7a3e00" stroke-width="2"/><circle cx="30" cy="7" r="3" fill="#ffc83d" stroke="#7a3e00" stroke-width="1.6"/><path d="M21 18c1-5 4-7 7-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`,
-    clover:`<defs>${g('sc4','#7cf07a','#139a3a')}</defs><g fill="url(#sc4)" stroke="#0a5a22" stroke-width="2"><circle cx="22" cy="22" r="10"/><circle cx="38" cy="22" r="10"/><circle cx="22" cy="38" r="10"/><circle cx="38" cy="38" r="10"/></g><path d="M30 30q6 14 2 24" stroke="#0a5a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="19" cy="18" r="3" fill="#fff" opacity=".7"/>`,
-    plane:`<defs>${g('sc5','#7ad0ff','#1a5cff')}</defs><circle cx="30" cy="30" r="26" fill="url(#sc5)" stroke="#0a2a7a" stroke-width="2"/><path d="M12 34c6-1 10-4 18-4h14c4 0 6 1.5 6 3s-2 3-6 3H30c-8 0-12-1-18-2z" fill="#fff" stroke="#0a2a7a" stroke-width="1.4"/><path d="M31 30l7-12h4l-3 12zM32 36l6 9h4l-3-9z" fill="#ff2b4f" stroke="#7a0016" stroke-width="1.2"/><path d="M14 33l-3-7h3l5 6z" fill="#ff2b4f"/>`,
-    gem:`<defs>${g('sc6','#c4f4ff','#1a8cff')}</defs><path d="M30 54L6 24l10-12h28l10 12z" fill="url(#sc6)" stroke="#063a8a" stroke-width="2.2"/><path d="M6 24h48M16 12l6 12 8-12 8 12 6-12M22 24l8 30 8-30" stroke="#063a8a" stroke-width="1.4" fill="none" opacity=".7"/><path d="M18 16l-5 7h8z" fill="#fff" opacity=".85"/>`,
-    seven:`<defs>${g('sc7','#ff6a7a','#b0001e')}</defs><path d="M12 10h38v9L31 54H18l18-33H12z" fill="url(#sc7)" stroke="#ffc83d" stroke-width="3.5" stroke-linejoin="round"/><path d="M15 13h30" stroke="#fff" stroke-width="2.5" opacity=".7" stroke-linecap="round"/>`,
-    wild:`<defs>${g('sc8','#fff6b0','#ff9d00')}</defs><path d="M30 3l7.5 16 17.5 2-13 12 3.6 17.5L30 41.5 14.4 50.5 18 33 5 21l17.5-2z" fill="url(#sc8)" stroke="#8a3a00" stroke-width="2.2" stroke-linejoin="round"/><rect x="8" y="40" width="44" height="15" rx="7.5" fill="#ff2bd6" stroke="#5a0050" stroke-width="2"/><text x="30" y="51.5" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">WILD</text>`,
-    bonus:`<defs><linearGradient id="sc9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2bd6"/><stop offset=".5" stop-color="#8a5cff"/><stop offset="1" stop-color="#00e5ff"/></linearGradient></defs><circle cx="30" cy="30" r="26" fill="url(#sc9)" stroke="#fff" stroke-width="3"/><circle cx="30" cy="30" r="19" fill="none" stroke="#fff8" stroke-width="2" stroke-dasharray="3 3"/><text x="30" y="36" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="system-ui,sans-serif" font-style="italic">BONUS</text>`};
-  const svg=k=>`<svg viewBox="0 0 60 60">${D[k]}</svg>`;return{svg,K:Object.keys(D)}})();
-MAKE.slots=()=>{
-  const SYM=['cherry','lemon','bell','clover','plane','gem','seven','wild','bonus'],W=[10,9,7,6,5,4,3,2,1.6],TW=W.reduce((a,b)=>a+b);
-  const PAY={cherry:[7,18,55],lemon:[7,20,60],bell:[10,26,85],clover:[13,34,115],plane:[17,52,170],gem:[26,85,330],seven:[42,170,660],wild:[85,420,1700]};
-  const L=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[1,0,1,2,1]],LC=['#ffd54f','#ff2bd6','#00e5ff','#7cf07a','#ff7a2e','#a35cff','#ff4f6d','#5dffb7','#ffffff','#4fa3ff'];
-  const BETS=[10,20,50,100,200],QUIP=['Pretzels for everyone!','The pilot just did a little dance.','Cabin crew, please secure the jackpot.','That landed smoother than the plane will.','Fasten your seatbelt, you\'re on a roll!','Even the snack trolley is impressed.'];
-  let st=Object.assign({bi:0,jack:5000,spins:0,best:0},S.get('slots',{})),grid,busy=false,auto=false,turbo=false,free=0,fsTot=0,cyc,H=60;
-  const save=()=>S.set('slots',st),pick=()=>{let r=Math.random()*TW;for(let i=0;i<9;i++){r-=W[i];if(r<0)return SYM[i]}return 'cherry'},gen=()=>Array.from({length:5},()=>[pick(),pick(),pick()]);
-  grid=gen();
-  app.innerHTML=`<div class="sl3" id="cab"><div class="sltop"><h2>Sky Slots</h2><span class="jack">JACKPOT <b id="jk">${st.jack.toLocaleString()}</b></span></div>
-    <div class="reels" id="rl">${grid.map((c,i)=>`<div class="reel" data-r="${i}"><div class="strip">${c.map(s=>`<div class="cell">${SY.svg(s)}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="ln" preserveAspectRatio="none"></svg></div>
-    <div class="slbar"><div>BALANCE<b id="slbal">${ARC.c.toLocaleString()}</b></div><div class="bt"><button id="bm" aria-label="Lower bet">−</button><span>BET<b id="bet"></b></span><button id="bp" aria-label="Raise bet">+</button></div><div class="wn">WIN<b id="win">0</b></div></div>
-    <div class="slmsg" id="sm">10 lines · 3 BONUS coins anywhere = free spins · 5 WILDs on a line = JACKPOT</div>
-    <div class="slctl"><button class="sm" id="au">AUTO</button><button class="spinb" id="go">SPIN</button><button class="sm" id="tb">TURBO</button></div></div>
-    <div class="row"><button id="pt">ⓘ Paytable</button><button id="snd">${SFX.on?'🔊 Sound on':'🔇 Sound off'}</button></div>`;
-  const reels=[...app.querySelectorAll('.reel')],bet=()=>BETS[st.bi];
-  const fit=()=>{const w=reels[0].getBoundingClientRect().width;H=Math.round(w*1.02);$('#rl').style.setProperty('--h',H+'px')};fit();
-  const showBet=()=>{$('#bet').textContent=bet()};showBet();
-  $('#bm').onclick=()=>{if(busy)return;st.bi=Math.max(0,st.bi-1);save();showBet();SFX.play('tick')};$('#bp').onclick=()=>{if(busy)return;st.bi=Math.min(BETS.length-1,st.bi+1);save();showBet();SFX.play('tick')};
-  $('#tb').onclick=()=>{turbo=!turbo;$('#tb').classList.toggle('on',turbo)};
-  $('#au').onclick=()=>{auto=!auto;$('#au').classList.toggle('on',auto);if(auto&&!busy)spin()};
-  $('#snd').onclick=e=>{e.target.textContent=SFX.toggle()?'🔊 Sound on':'🔇 Sound off'};
-  $('#pt').onclick=()=>msg('Paytable',`<span class="ptab">${['wild','seven','gem','plane','clover','bell','lemon','cherry'].map(k=>`<div>${SY.svg(k)}<span>3 · 4 · 5 in a row</span><b>${PAY[k].map(v=>'×'+v).join(' · ')}</b></div>`).join('')}<div>${SY.svg('bonus')}<span>3 · 4 · 5 anywhere</span><b>8 · 12 · 20 free spins</b></div></span>Line wins are multiplied by your bet ÷ 10. WILD replaces any symbol except BONUS. Free spins pay double.`,'Got it');
-  const say=t=>{const m=$('#sm');if(m)m.innerHTML=t},alive=()=>reels[0].isConnected;
-  function evalG(g,lb){const wins=[];L.forEach((l,li)=>{const s=l.map((r,i)=>g[i][r]);const sym=s.find(x=>x!=='wild')||'wild';if(sym==='bonus')return;let n=0;for(const x of s){if(x===sym||x==='wild')n++;else break}
-      let k=sym,c=n;let w=0;for(const x of s){if(x==='wild')w++;else break}if(w>=3&&(n<3||PAY.wild[w-3]>PAY[sym][n-3])){k='wild';c=w}
-      if(c>=3)wins.push({li,k,c,v:PAY[k][c-3]*lb,jack:k==='wild'&&c===5})});
-    const sc=[];g.forEach((col,i)=>col.forEach((x,r)=>{if(x==='bonus')sc.push([i,r])}));return{wins,sc}}
-  function clearFx(){clearInterval(cyc);app.querySelectorAll('.cell.hit').forEach(c=>c.classList.remove('hit'));$('#ln').innerHTML=''}
-  function drawLine(li){const svg=$('#ln'),r=svg.getBoundingClientRect(),cw=r.width/5,ch=r.height/3;svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
-    svg.innerHTML=`<polyline style="color:${LC[li]}" stroke="${LC[li]}" points="${L[li].map((row,i)=>`${(i+.5)*cw},${(row+.5)*ch}`).join(' ')}"/>`}
-  function hitCells(cells){cells.forEach(([i,r])=>{const c=reels[i].querySelectorAll('.cell')[r];if(c)c.classList.add('hit')})}
-  function spinReels(g,tease){return new Promise(res=>{let left=5;reels.forEach((el,i)=>{const s=el.querySelector('.strip'),cur=[...s.querySelectorAll('.cell')].slice(0,3).map(c=>c.innerHTML),K=(turbo?6:10)+i*(turbo?2:4)+(tease&&i>=tease?14:0);
-      const fill=Array.from({length:K},()=>SY.svg(pick()));s.innerHTML=[...g[i].map(SY.svg),...fill,...cur].map(h=>`<div class="cell">${h.startsWith('<svg')?h:h}</div>`).join('');
-      const y0=-(K+3)*H,dur=(turbo?380:700)+i*(turbo?120:230)+(tease&&i>=tease?(i-tease+1)*900:0);
-      if(tease&&i>=tease)setTimeout(()=>{el.classList.add('tease');SFX.play('tease')},Math.max(0,dur-900*(i-tease+1)));
-      if(RM){s.style.transform='none';if(--left===0)res();return}
-      s.classList.add('blur');setTimeout(()=>s.classList.remove('blur'),dur*.82);
-      s.animate([{transform:`translateY(${y0}px)`},{transform:`translateY(${H*.14}px)`,offset:.9},{transform:'translateY(0)'}],{duration:dur,easing:'cubic-bezier(.25,.1,.25,1)'}).onfinish=()=>{s.style.transform='none';el.classList.remove('tease');SFX.play('stop');buzz(8);if(--left===0)res()}})})}
-  async function spin(){if(busy)return;clearFx();const b=bet();
-    if(!free){if(ARC.c<b){auto=false;$('#au').classList.remove('on');msg('Out of tokens?','A friendly flight attendant slips you 300 tokens. "Don\'t tell the captain."','Thanks!',()=>ARC.add(300));return}
-      ARC.add(-b);st.jack+=Math.ceil(b*.08);st.spins++;save();$('#jk').textContent=st.jack.toLocaleString()}
-    const isFree=free>0;if(isFree)free--;busy=true;$('#go').disabled=true;$('#win').textContent=isFree?fsTot.toLocaleString():'0';say(isFree?`FREE SPIN · ${free} left · wins pay ×2`:'Good luck!');SFX.play('spin');
-    grid=gen();const sc0=grid.slice(0,3).flat().filter(x=>x==='bonus').length,tease=sc0>=2?3:0;await spinReels(grid,tease);if(!alive())return;
-    const lb=b/10,mult=isFree?2:1,{wins,sc}=evalG(grid,lb);let tot=wins.reduce((s,w)=>s+w.v,0)*mult;const jack=wins.some(w=>w.jack);
-    if(jack){tot+=st.jack;st.jack=5000;save();$('#jk').textContent='5,000'}
-    let fsGain=0;if(sc.length>=3){fsGain=[8,12,20][Math.min(2,sc.length-3)];tot+=b*[2,10,50][Math.min(2,sc.length-3)];hitCells(sc)}
-    if(wins.length){wins.forEach(w=>hitCells(L[w.li].slice(0,w.c).map((r,i)=>[i,r])));let k=0;const show=()=>{const w=wins[k%wins.length];drawLine(w.li);say(`LINE ${w.li+1} · ${w.c}× ${w.k.toUpperCase()} · ${Math.round(w.v*mult)}`);k++};show();if(wins.length>1)cyc=setInterval(show,1100)}
-    else if(!fsGain&&!isFree)say(['So close!','Spin again, captain.','The reels are warming up…','Next one\'s the one!'][rnd(4)]);
-    if(tot>0){FL.xp(2);st.best=Math.max(st.best,tot);save()}
-    if(isFree){fsTot+=tot;$('#win').textContent=fsTot.toLocaleString();if(tot>0)SFX.play('win')}
-    else if(tot>0){$('#win').textContent=tot.toLocaleString();
-      if(jack)await new Promise(r=>ARC.big(tot,'JACKPOT!',r));else if(tot>=b*15)await new Promise(r=>ARC.big(tot,null,r));
-      else{SFX.play('win');const rr=$('#rl').getBoundingClientRect();ARC.add(tot,rr.left+rr.width/2,rr.top+rr.height/2);if(tot>=b*5){confetti();say(QUIP[rnd(QUIP.length)])}}}
-    if(fsGain){if(!isFree)fsTot=0;free+=fsGain;$('#cab').classList.add('fs');const bn=document.createElement('div');bn.className='fsban';bn.textContent=`${fsGain} FREE SPINS!`;$('#cab').append(bn);SFX.play('big');confetti();await wait(1800);bn.remove();if(!alive())return}
-    if(isFree&&free===0){const t=fsTot;fsTot=0;$('#cab').classList.remove('fs');if(t>0)await new Promise(r=>ARC.big(t,'FREE SPINS WIN!',r));else say('Free spins over. Better luck next round!')}
-    if(!alive())return;busy=false;$('#go').disabled=false;
-    if(free)later(spin,turbo?500:900);else if(auto)later(spin,tot>0?(turbo?700:1300):(turbo?250:500))}
-  $('#go').onclick=()=>spin();
-  addEventListener('resize',fit);
-  return{stop(){auto=false;clearInterval(cyc);removeEventListener('resize',fit)},pause(){auto=false},key(e){if(e.key===' '||e.key==='Enter'){spin();return true}return false}};
-};
+    const d=ov(`<h3>Day ${a.streak} streak!</h3><p>Come back every day for bigger rewards. Day 7 pays 500!</p><div class="days">${DR.map((v,i)=>`<div class="${i<day?'got':i===day?'now':''}">D${i+1}<span>${i===6?'👑':i<day?'✅':'🪙'}</span><b>${v}</b></div>`).join('')}</div><button class="pri" id="dg" style="width:100%;min-height:54px">Collect ${DR[day]} tokens</button>`);
+    d.querySelector('#dg').onclick=()=>{d.remove();big(DR[day],'DAILY BONUS!',()=>{if(typeof hubTick==='function')hubTick()})};return true}
+  return{get a(){return a},get c(){return a.c},add,earn,big,rain,bonus,consol,daily,hot,skin,save,ov,quests,ev,QR}})();window.__arc=ARC;
 
 const ICON={
 critters:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="10" fill="#8fd873"/><path d="M2 34h48v6a10 10 0 0 1-10 10H12A10 10 0 0 1 2 40z" fill="#4caa52"/><path d="M14 14L15 4L22 11Z M36 14L35 4L28 11Z" fill="#ff7a45"/><ellipse cx="25" cy="24" rx="14" ry="12" fill="#ff7a45"/><ellipse cx="25" cy="28" rx="8" ry="6" fill="#ffdcbd"/><circle cx="20" cy="21" r="3" fill="#fff"/><circle cx="30" cy="21" r="3" fill="#fff"/><circle cx="19.5" cy="21.5" r="1.8" fill="#0d1b33"/><circle cx="29.5" cy="21.5" r="1.8" fill="#0d1b33"/><circle cx="40" cy="40" r="8" fill="#14a3a3" stroke="#ffc234" stroke-width="2.2"/><path d="M35 35l10 10M45 35l-10 10M40 32v16M32 40h16" stroke="#bff7ee" stroke-width="1.2"/><circle cx="40" cy="30.5" r="2.4" fill="#ffc234"/></svg>',
@@ -990,52 +867,48 @@ const plane=`<svg viewBox="0 0 400 136" preserveAspectRatio="xMidYMid slice" ari
 <path class="ct" d="M120 96C180 88 230 80 268 70" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9" opacity=".7" fill="none"/>
 <g class="pl"><g transform="translate(262 40) rotate(-12) scale(.82)"><path d="M0 22c14-2 24-8 40-8h52c10 0 17 3.5 17 7.5S102 29 92 29H40C24 29 14 26 0 22z" fill="#fff"/><path d="M48 14 66-14h11l-8 28zM50 29l14 20h10l-6-20zM6 20 0 2h8l14 15z" fill="#ffd36b"/><path d="M92 14.5c5 0 10 2 12 4.5H90z" fill="#2f8bff"/><g fill="#7b5cff"><circle cx="40" cy="20" r="2"/><circle cx="50" cy="20" r="2"/><circle cx="60" cy="20" r="2"/><circle cx="70" cy="20" r="2"/><circle cx="80" cy="20" r="2"/></g></g></g></svg>`;
 function cardH(L){return L.map((g,i)=>`<button class="card" style="--c:${g.c};--i:${i}" data-g="${g.id}">${g.nw?'<span class="tag">NEW</span>':g.two?'<span class="tag two">2P</span>':''}<span class="ic">${ICON[g.id]}</span><b>${g.name}</b><small>${g.d}</small><small class="best">${g.sub()}</small></button>`).join('')}
-Object.assign(ICON,{
-slots:'<svg viewBox="0 0 52 52"><rect x="4" y="8" width="44" height="38" rx="8" fill="#ffc83d" stroke="#7a3e00" stroke-width="2"/><rect x="8" y="14" width="36" height="22" rx="4" fill="#1a0a40"/><g font-size="13" font-weight="900" text-anchor="middle" fill="#ff2b4f"><rect x="10" y="16" width="10" height="18" rx="2" fill="#fff"/><text x="15" y="30">7</text><rect x="21" y="16" width="10" height="18" rx="2" fill="#fff"/><text x="26" y="30">7</text><rect x="32" y="16" width="10" height="18" rx="2" fill="#fff"/><text x="37" y="30">7</text></g><circle cx="26" cy="41" r="2.5" fill="#ff2bd6"/><path d="M48 18h2v10" stroke="#7a3e00" stroke-width="2"/><circle cx="50" cy="16" r="3" fill="#ff2b4f"/></svg>',
-shop:'<svg viewBox="0 0 52 52"><path d="M10 18h32l-3 28H13z" fill="#ff2bd6"/><path d="M18 18a8 8 0 0 1 16 0" stroke="#fff" stroke-width="3" fill="none"/></svg>'});
-GAMES.unshift({id:'slots',hot:1,c:'#ffc83d',name:'Sky Slots',d:'Spin the reels for tokens. Free spins and a jackpot.',sub:()=>{const s=S.get('slots',null);return s&&s.best?'Best win '+s.best.toLocaleString():''}});
+Object.assign(ICON,{shop:'<svg viewBox="0 0 52 52"><path d="M10 18h32l-3 28H13z" fill="#ff2bd6"/><path d="M18 18a8 8 0 0 1 16 0" stroke="#fff" stroke-width="3" fill="none"/></svg>'});
 GAMES.push({id:'shop',hidden:1,c:'#ff2bd6',name:'Prize Shop',d:'',sub:()=>''});
-CAT.arcade.unshift('slots');
 xpc.onclick=()=>{if(!cur||!cur.shop)open('shop')};xpc.setAttribute('aria-label','Tokens and prize shop');
 function chip(){const s=FL.s,r=FL.rank(),a=FL.RANKS[r][0],b=(FL.RANKS[r+1]||[a+1])[0];if(!xpc.querySelector('#cnum'))xpc.innerHTML=`${COIN}<b id="cnum">${ARC.c.toLocaleString()}</b><i><span></span></i>`;
   const i=xpc.querySelector('i');i.style.setProperty('--p',Math.min(1,(s.xp-a)/(b-a)));i.querySelector('span').textContent=r+1}
 let hubT=0;
-function hubTick(){const b=$('#lsp');if(!b){clearInterval(hubT);hubT=0;return}const s=ARC.spinState();b.classList.toggle('ready',!!s.ready);b.querySelector('small').textContent=s.txt;
-  const c=$('#chb'),n=ARC.a.chests;c.classList.toggle('ready',n>0);c.querySelector('small').textContent=n?`${n} to open`:'Earn more';c.querySelector('.dot').style.display=n?'':'none';c.querySelector('.dot').textContent=n;
-  const h=$('#hotm');if(h)h.textContent=`Ends in ${60-Math.floor(Date.now()/6e4%60)} min · then a new game gets the bonus`;const j=$('#fjk');if(j)j.textContent=(S.get('slots',{}).jack||5000).toLocaleString();
-  const bn=$('#bnum');if(bn&&!bn.dataset.k){bn.dataset.k=1;bn.textContent=ARC.c.toLocaleString()}}
+const qH=()=>ARC.quests().map(q=>`<div class="qrow ${q.ok?'ok':''}"><span>${q.ok?'✅':q.e}</span><div><b>${q.t}</b><div class="xpb"><i style="--p:${q.p/q.n}"></i></div></div><small>${q.ok?'Done':`${q.p+"/"+q.n}`}<br>${COIN}${ARC.QR}</small></div>`).join('');
+function hubTick(){const b=$('#qbox');if(!b){clearInterval(hubT);hubT=0;return}const Q=ARC.quests(),k=Q.map(q=>q.p+(q.ok?'!':'')).join();if(b.dataset.k!==k){b.dataset.k=k;b.innerHTML=qH()}
+  const n=Q.filter(q=>q.ok).length;$('#qbt small').textContent=`${n} of 3 done`;$('#qbt').classList.toggle('ready',n<3);$('#qbt .dot').style.display=n<3?'':'none';$('#qbt .dot').textContent=3-n;
+  const w=ARC.a.ws;$('#wsb small').textContent=w?`${w} in a row!`:'Win to start';$('#wsb').classList.toggle('ready',w>0);
+  const h=$('#hotm');if(h)h.textContent=`Ends in ${60-Math.floor(Date.now()/6e4%60)} min · then another game gets the bonus`;
+  const t=$('#qtm');if(t){const m=new Date();m.setHours(24,0,0,0);const s=Math.ceil((m-Date.now())/1000);t.textContent=`New quests in ${Math.floor(s/3600)}h ${String(Math.floor(s%3600/60)).padStart(2,'0')}m`}}
 function hub(){
   ttl.textContent='Flight Arcade';back.style.display='none';FL.check();chip();
   const s=FL.s,r=FL.rank(),R=FL.RANKS,a=R[r][0],b=(R[r+1]||[a+1])[0],st=FL.ROUTE[s.stop];
   const vis=GAMES.filter(g=>!g.hidden),c0=S.get('hubcat','all'),hot=ARC.hot(),hg=GAMES.find(g=>g.id===hot);
-  app.innerHTML=`<section class="marq"><div class="bulbs"></div><div class="ins">★ INSERT COIN ★</div><h2>Flight<br>Arcade</h2><div class="bal">${COIN}<b id="bnum">${ARC.c.toLocaleString()}</b></div>
-    <div class="mbtn"><button id="lsp"><span>🎡</span>Lucky spin<small></small></button><button id="chb"><span>🎁</span>Chests<small></small><i class="dot"></i></button><button id="shb"><span>🛍️</span>Prize shop<small>Themes & more</small></button></div></section>
-  <button class="hot" id="hotb"><span>🔥</span><div><b>Happy hour: ${hg.name} pays ×2</b><small id="hotm"></small></div></button>
-  <button class="feat" data-g="slots"><span class="jk">JACKPOT<span id="fjk"></span></span><b>Sky Slots</b><small>Spin for tokens · free spins · 5 wilds wins the jackpot</small><div class="fr">${['seven','wild','gem','bonus','seven'].map(k=>`<i>${SY.svg(k)}</i>`).join('')}</div></button>
-  <button class="mini glass" id="fact"><span class="lv">${r+1}</span><div><b>${R[r][1]}</b><small>${s.xp} XP${R[r+1]?` · ${b-s.xp} to next rank (prize: a chest)`:''}</small><div class="xpb"><i style="--p:${Math.min(1,(s.xp-a)/(b-a))}"></i></div><small>${st[1]} Flying over ${st[0]} · ${FL.fmtT(s.t)} flown · tap for Flight Log</small></div></button>
+  app.innerHTML=`<section class="marq"><div class="bulbs"></div><div class="ins">★ PRESS START ★</div><h2>Flight<br>Arcade</h2><div class="bal">${COIN}<b id="bnum">${ARC.c.toLocaleString()}</b></div>
+    <div class="mbtn"><button id="qbt"><span>🎯</span>Quests<small></small><i class="dot"></i></button><button id="wsb"><span>🔥</span>Win streak<small></small></button><button id="shb"><span>🛍️</span>Prize shop<small>Themes & more</small></button></div></section>
+  <button class="hot" id="hotb"><span>🔥</span><div><b>Bonus hour: ${hg.name} pays ×2 tokens</b><small id="hotm"></small></div></button>
+  <section class="quests glass" id="qs"><div class="qh"><b>Daily quests</b><small id="qtm"></small></div><div id="qbox"></div><p class="qall">Finish all three for a ${COIN}250 bonus</p></section>
+  <button class="mini glass" id="fact"><span class="lv">${r+1}</span><div><b>${R[r][1]}</b><small>${s.xp} XP${R[r+1]?` · ${b-s.xp} to next rank (prize: 150 tokens)`:''}</small><div class="xpb"><i style="--p:${Math.min(1,(s.xp-a)/(b-a))}"></i></div><small>${st[1]} Flying over ${st[0]} · ${FL.fmtT(s.t)} flown · tap for Flight Log</small></div></button>
   <div class="hubchips"><div class="chips" id="hc">${CATS.map(([k,n])=>`<button class="chip ${k===c0?'on':''}" data-k="${k}">${n}</button>`).join('')}</div></div>
   <div class="cards" id="hcards"></div>
-  <p class="note">Every game pays tokens: wins spin the bonus reel, losses still get a little something. Rank up for treasure chests, unlock achievements for free spins, and come back each day for a streak bonus.</p>`;
-  const show=k=>{S.set('hubcat',k);const L=(k==='all'?vis:vis.filter(g=>(CAT[k]||[]).includes(g.id))).filter(g=>g.id!=='slots'||k==='arcade');$('#hcards').innerHTML=cardH(L);
+  <p class="note">Every game pays tokens. Win in a row for a streak combo, finish daily quests, rank up for big bonuses, unlock achievements and come back each day for your streak reward. Spend tokens on themes in the Prize Shop.</p>`;
+  const show=k=>{S.set('hubcat',k);const L=(k==='all'?vis:vis.filter(g=>(CAT[k]||[]).includes(g.id)));$('#hcards').innerHTML=cardH(L);
     $('#hcards').querySelectorAll('.card').forEach(b=>{if(b.dataset.g===hot){b.classList.add('ishot');const t=b.querySelector('.tag');if(t)t.remove();b.insertAdjacentHTML('afterbegin','<span class="tag hot2">🔥 ×2</span>')}b.onclick=()=>open(b.dataset.g)})};
   $('#hc').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;$('#hc').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));show(b.dataset.k)};show(c0);
-  $('#lsp').onclick=()=>{if(ARC.spinState().ready)ARC.wheel();else msg('Next free spin soon',`Your next free spin arrives in ${ARC.spinState().txt}. Unlock achievements or visit the Prize Shop for more.`,'OK')};
-  $('#chb').onclick=()=>{if(ARC.a.chests)ARC.chest();else msg('No chests yet','Rank up, spin the Lucky Spin or keep a daily streak to earn treasure chests.','OK')};
-  $('#shb').onclick=()=>open('shop');$('#hotb').onclick=()=>open(hot);$('.feat').onclick=()=>open('slots');$('#fact').onclick=()=>open('log');
+  $('#qbt').onclick=()=>$('#qs').scrollIntoView({behavior:'smooth',block:'center'});
+  $('#wsb').onclick=()=>msg(ARC.a.ws?`${ARC.a.ws}-win streak!`:'Win streak',`Every win in a row pays more tokens: 20, 40, 60, 80, then 100 a win. Hit 5, 10 and 25 in a row for big bonuses. A loss resets it. Your best: ${ARC.a.bws}.`,'Let\'s go');
+  $('#shb').onclick=()=>open('shop');$('#hotb').onclick=()=>open(hot);$('#fact').onclick=()=>open('log');
   hubTick();clearInterval(hubT);hubT=setInterval(hubTick,1000);
-  if(!hub.d){hub.d=1;setTimeout(()=>{if(cur)return;if(!ARC.daily()&&ARC.spinState().ready&&!document.querySelector('.ov,.msg'))$('#lsp')&&$('#lsp').animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:500,iterations:3})},700)}
+  if(!hub.d){hub.d=1;setTimeout(()=>{if(cur)return;ARC.daily()},700)}
 }
 MAKE.shop=()=>{const SK=[['neon','Neon Arcade',0,'linear-gradient(135deg,#ff2bd6,#8a5cff,#00d9ff)'],['sunset','Sunset Strip',400,'linear-gradient(135deg,#ff3d77,#ff7a59,#ffd36b)'],['ocean','Deep Ocean',700,'linear-gradient(135deg,#00e5ff,#1fa2ff,#5dffb7)'],['crt','Retro CRT',900,'linear-gradient(135deg,#d5ffde,#2bff6a,#0d9e3a)'],['gold','Gold Rush',1200,'linear-gradient(135deg,#fff3c4,#ffc83d,#c77800)'],['candy','Candy Pop',1500,'linear-gradient(135deg,#ffde59,#ff4fa3,#7af7ff)']];
-  const IT=[['spin','Lucky spin',150,'🎡','One spin of the prize wheel'],['chest','Treasure chest',400,'🎁','100–800 tokens or free spins']];
-  const poor=p=>msg('Not enough tokens',`You need ${(p-ARC.c).toLocaleString()} more. Win a few games, or try your luck on Sky Slots!`,'OK');
+  const poor=p=>msg('Not enough tokens',`You need ${(p-ARC.c).toLocaleString()} more. Win a few games or finish today's quests!`,'OK');
   function draw(){const A=ARC.a;app.innerHTML=`<section class="marq"><div class="bulbs"></div><div class="ins">★ PRIZE SHOP ★</div><div class="bal">${COIN}<b id="bnum">${A.c.toLocaleString()}</b></div></section>
     <h3 class="sec">Themes</h3><div class="shopb" id="sk">${SK.map(([k,n,p,g])=>`<button data-k="${k}" class="${A.skin===k?'cur':''}"><span class="sw" style="background:${g}"></span><b>${n}</b>${A.own.includes(k)?`<small class="own">${A.skin===k?'✓ In use':'Owned · tap to use'}</small>`:`<small>${COIN} ${p.toLocaleString()}</small>`}</button>`).join('')}</div>
-    <h3 class="sec">Power-ups</h3><div class="shopb" id="it">${IT.map(([k,n,p,e,ds])=>`<button data-k="${k}"><span class="sw" style="display:grid;place-items:center;font-size:34px;background:#ffffff10">${e}</span><b>${n}</b><span class="note" style="margin:0;text-align:left">${ds}</span><small>${COIN} ${p}</small></button>`).join('')}</div>
-    <div class="qzstats" style="margin-top:18px"><div class="stat"><b>${A.tot.toLocaleString()}</b>tokens won</div><div class="stat"><b>${A.best.toLocaleString()}</b>biggest win</div><div class="stat"><b>${A.streak}</b>day streak</div></div>
+    <div class="qzstats" style="margin-top:18px"><div class="stat"><b>${A.tot.toLocaleString()}</b>tokens won</div><div class="stat"><b>${A.bws}</b>best win streak</div><div class="stat"><b>${A.streak}</b>day streak</div></div>
     <p class="note">Tokens are just for fun: they can't be bought and are never real money.</p>`;
     $('#sk').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,it=SK.find(x=>x[0]===k);if(A.own.includes(k)){ARC.skin(k);SFX.play('win');draw();return}
       if(A.c<it[2])return poor(it[2]);ARC.add(-it[2]);A.own.push(k);ARC.skin(k);SFX.play('open');confetti();draw()};
-    $('#it').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const it=IT.find(x=>x[0]===b.dataset.k);if(A.c<it[2])return poor(it[2]);ARC.add(-it[2]);ARC.grant(it[0]);SFX.play('win');draw();if(it[0]==='spin')ARC.wheel();else ARC.chest()}}
+}
   draw();return{shop:1}};
 
 MAKE.log=()=>{const s=FL.s,r=FL.rank();FL.check();
@@ -1813,7 +1686,7 @@ MAKE.critters=()=>{
 '#..h..L...pp...H..h..#',
 '#....s....pppp.....s.#',
 '#..pppppppppppppppp..#',
-'#ff..f,,,,,,,,,,f..ff#',
+'#ff..f..........f..ff#',
 '#bbbbbbbbbbbbbbbbbbbb#',
 '~~~~~~~~~~~~~~~~~~~~~~',
 '~~~~~~~~~~~~~~~~~~~~~~'];
@@ -1825,7 +1698,7 @@ MAKE.critters=()=>{
   const START=['emberpup','driplet','sproutle'],CTR={emberpup:'driplet',driplet:'sproutle',sproutle:'emberpup'};
   const NPC=[
     {id:'v1',k:'v',x:8,y:28,f:'down',n:'Gran Pia',c:'#8a4fff',say:['Gran Pia: Tired critters are easier to catch.','Gran Pia: Lower its HP first, then throw a Snare!']},
-    {id:'v2',k:'v',x:13,y:29,f:'down',n:'Kid Tomo',c:'#ff8a00',say:['Tomo: Need practice? This beach grass is full of easy critters.','Tomo: Fire beats leaf, leaf beats water, water beats fire!','Tomo: And storm critters zap water ones.']},
+    {id:'v2',k:'v',x:13,y:29,f:'down',n:'Kid Tomo',c:'#ff8a00',say:['Tomo: Fire beats leaf, leaf beats water, water beats fire!','Tomo: And storm critters zap water ones.']},
     {id:'v3',k:'v',x:4,y:13,f:'right',n:'Ranger Lu',c:'#2f9e5a',say:['Ranger Lu: Strong moves can burn, soak, seed or zap.','Ranger Lu: A zapped critter sometimes can\'t move at all!']},
     {id:'v4',k:'v',x:16,y:4,f:'left',n:'Old Pilot Gus',c:'#5a6a8a',say:['Gus: The Champion only battles flyers with three badges.','Gus: Bring critters of different types. Trust me.']},
     {id:'rv1',k:'rv',x:14,y:23,f:'left',r:5,n:'Milo',c:'#14a3a3',lv:5,pre:['Milo: Wait up! Aunt Nadia gave me a critter too.','Milo: Let\'s see whose is better!'],post:'Milo: Huh?! Beginner\'s luck… I\'ll train harder!',coin:40},
@@ -1853,8 +1726,7 @@ MAKE.critters=()=>{
   app.innerHTML=`<div class="cq" id="cq"></div>`;const root=$('#cq');
   root.addEventListener('pointerdown',()=>A.resume());
   const vis=n=>n.k==='rv'?(n.id==='rv1'?st&&st.party&&!st.beaten.includes('rv1'):st.beaten.includes('t3')&&!st.beaten.includes('rv2')):true;
-  const teamOf0=n=>n.k==='rv'?(n.id==='rv1'?[[CTR[st.starter],4]]:[['cloudlet',12],['cindermole',12],[SP[CTR[st.starter]].ev[0],14]]):n.team;
-  const teamOf=n=>{const d=Math.min(2,(st.loss||{})[n.id]||0);return teamOf0(n).map(([sp,l])=>[sp,Math.max(2,l-d)])};
+  const teamOf=n=>n.k==='rv'?(n.id==='rv1'?[[CTR[st.starter],4]]:[['cloudlet',12],['cindermole',12],[SP[CTR[st.starter]].ev[0],14]]):n.team;
 
   /* ---- title ---- */
   function title(){mode='title';A.music('town');const has=st&&st.party&&st.party.length;
@@ -1885,8 +1757,7 @@ MAKE.critters=()=>{
     $('#abtn').onclick=()=>{if(adv)adv();else if(mode==='map')interact()};
     $('#tmb').onclick=()=>{if(mode==='map')team(false)};$('#dxb').onclick=()=>{if(mode==='map')dex()};$('#bgb').onclick=()=>{if(mode==='map')bag()};
     $('#snd').onclick=e=>{e.target.textContent=A.toggle()?'♪':'♪̸'};
-    cancelAnimationFrame(raf);(function fr(){if(mode!=='battle'&&mode!=='off'&&cv.isConnected)render();raf=requestAnimationFrame(fr)})();
-    later(()=>{if(mode==='map'&&st&&st.party&&st.party.length){const tr=NPC.find(sees);if(tr)engage(tr,false)}},700)}
+    cancelAnimationFrame(raf);(function fr(){if(mode!=='battle'&&mode!=='off'&&cv.isConnected)render();raf=requestAnimationFrame(fr)})()}
   function hud(){const c=$('#cn');if(c)c.innerHTML=`<i></i>${st.coins}<small>${'★'.repeat(badges())}${'☆'.repeat(3-badges())}</small>`}
   function toast(t,ms=2400){const el=$('#tst');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),ms)}
   function talk(name,lines){return new Promise(async res=>{const pm=mode;mode='talk';const d=$('#dlg');if(!d){res();return}d.classList.add('on');
@@ -2204,9 +2075,9 @@ MAKE.critters=()=>{
     leave()}
   async function meDown(){A.sfx('faint');await act('me','faint',600);await say(`${nm(me())} fainted!`,800);
     if(st.party.some(c=>c.hp>0)){const i=await team(true,true);B.me=i;await say(`Go, ${nm(me())}!`,200);await showMe();return menu()}
-    A.music(null);if(B.tr){st.loss=st.loss||{};st.loss[B.tr.id]=(st.loss[B.tr.id]||0)+1}const lt=B.tr;await say('You have no critters left to fight… You hurry back to the Critter Center.',1600);const lost=Math.min(st.coins,Math.floor(st.coins/4));st.coins-=lost;[px,py]=st.home;st.party.forEach(c=>{c.hp=stats(c).hp;c.st=null});leave(lost||-1)}
+    A.music(null);await say('You have no critters left to fight… You hurry back to the Critter Center.',1600);const lost=Math.min(st.coins,Math.floor(st.coins/4));st.coins-=lost;[px,py]=st.home;st.party.forEach(c=>{c.hp=stats(c).hp;c.st=null});leave(lost||-1)}
   function leave(lost){if(B&&B.tr){const n=B.tr;n.x=n.hx;n.y=n.hy;n.mt=0}st.party.forEach(c=>c.st=null);B=null;SC=null;cancelAnimationFrame(braf);braf=0;save();world();root.querySelector('.cqw').classList.add('fade');
-    if(lost)toast(lost>0?`Your critters were healed. You dropped ${lost} coins on the way. Train in the tall grass, then try again!`:'Your critters were healed. Train in the tall grass before the next battle!',3600);else hud()}
+    if(lost)toast(lost>0?`Your critters were healed. You dropped ${lost} coins on the way.`:'Your critters were healed. Train in the grass before the next battle!',3200);else hud()}
 
   if(st&&st.party&&st.party.length&&st.flags&&st.flags.champ===undefined)st.flags.champ=0;
   root.innerHTML='<div class="cqload">Loading…</div>';Promise.race([CQP.prep(IDS,svg),new Promise(r=>setTimeout(r,2500))]).then(()=>{CQP.build();if(mode==='title')title()});
