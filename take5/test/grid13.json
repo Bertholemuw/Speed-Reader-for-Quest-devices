@@ -1,0 +1,42 @@
+{
+ "grid": [
+  "EPICURE#IAMBS",
+  "U#M#N#R#N#A#I",
+  "RIPOSTE#COLON",
+  "O#R#E#C#O#F#U",
+  "SPOOL#TUMOURS",
+  "##P#F###M#N#E",
+  "DERAIL#DUNCES",
+  "E#I#S###N#T##",
+  "FRESHEN#ICING",
+  "I#T#N#Y#C#O#I",
+  "NOISE#LEARNED",
+  "E#E#S#O#D#E#D",
+  "RUSTS#NOONDAY"
+ ],
+ "code": {
+  "E": 13,
+  "P": 8,
+  "I": 3,
+  "C": 10,
+  "U": 11,
+  "R": 22,
+  "A": 21,
+  "M": 17,
+  "B": 23,
+  "S": 7,
+  "N": 9,
+  "O": 24,
+  "T": 26,
+  "L": 20,
+  "F": 6,
+  "D": 15,
+  "H": 4,
+  "G": 19,
+  "Y": 18
+ },
+ "given": {
+  "10": "C",
+  "15": "D"
+ }
+}
