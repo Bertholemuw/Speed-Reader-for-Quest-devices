@@ -1,0 +1,13 @@
+{
+  "name": "take5-puzzle-desk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Reads, solves and helps enter the prize puzzles in Take 5 magazine.",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "playwright": "^1.62.0"
+  }
+}
